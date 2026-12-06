@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT News Digest — 2026-W49</title>
+  <style>
+    :root{--bg:#f8fafc;--surface:#fff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;--accent:#2563eb}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    a{color:var(--accent)}
+
+    header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .h-inner{max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .h-brand{font-size:1.1rem;font-weight:800;color:#1d4ed8}
+    .h-meta{font-size:.78rem;color:var(--muted)}
+    .h-controls{display:flex;gap:8px;align-items:center}
+    .btn{padding:5px 12px;border-radius:6px;font-size:.78rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);white-space:nowrap}
+    .btn:hover{background:#f1f5f9}
+    select.week-sel{padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:.78rem;cursor:pointer;color:var(--text)}
+
+    .t-nav{background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+    .t-nav-inner{max-width:1000px;margin:0 auto;padding:8px 20px;display:flex;gap:6px;min-width:max-content}
+    .nav-link{font-size:.72rem;padding:3px 10px;border-radius:20px;border:2px solid var(--c,#2563eb);color:var(--c,#2563eb);text-decoration:none;font-weight:600;white-space:nowrap}
+    .nav-link:hover{background:var(--c,#2563eb);color:#fff}
+
+    main{max-width:1000px;margin:0 auto;padding:24px 20px}
+
+    .week-hero{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+    .hero-title{font-size:1.6rem;font-weight:900;color:#1d4ed8}
+    .hero-sub{font-size:.85rem;color:var(--muted);margin-top:2px}
+    .stat-box{text-align:center;min-width:60px}
+    .stat-num{font-size:2rem;font-weight:900;color:#1d4ed8;line-height:1}
+    .stat-lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+    .topic-section{margin-bottom:40px}
+    .topic-title{font-size:1.2rem;font-weight:800;color:var(--c,#2563eb);border-bottom:3px solid var(--c,#2563eb);padding-bottom:8px;margin-bottom:14px}
+    .count{font-size:.8rem;font-weight:400;color:var(--muted)}
+    .no-news{color:var(--muted);font-style:italic;font-size:.88rem}
+
+    .article-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s}
+    .article-card:hover{border-color:#94a3b8}
+    .article-body{flex:1;min-width:0}
+    .article-title{font-size:.98rem;font-weight:600;text-decoration:none;display:block;margin-bottom:4px;color:var(--accent)}
+    .article-title:hover{text-decoration:underline}
+    .article-meta{font-size:.72rem;color:var(--muted);margin-bottom:8px}
+
+    .article-summary{margin-top:6px;font-size:.875rem;color:#334155;line-height:1.75}
+    .article-summary p{margin-bottom:.6em}
+    .article-summary p:last-child{margin-bottom:0}
+    .gnews-badge{display:inline-block;font-size:.65rem;background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 5px;margin-bottom:6px;vertical-align:middle}
+    .article-summary.snippet{color:var(--muted)}
+    .read-more{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none}
+    .read-more:hover{text-decoration:underline}
+
+    .hide-btn{flex-shrink:0;padding:5px 10px;border-radius:6px;font-size:.72rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);white-space:nowrap;align-self:flex-start}
+    .hide-btn:hover{border-color:#ef4444;color:#ef4444;background:#fef2f2}
+    .lbl-show{display:none}
+
+    .article-card.is-hidden{display:none}
+    body.reveal-hidden .article-card.is-hidden{display:flex;opacity:.45;border-style:dashed}
+    .article-card.is-hidden .lbl-hide{display:none}
+    .article-card.is-hidden .lbl-show{display:inline}
+    body.reveal-hidden .article-card.is-hidden .hide-btn{border-color:#16a34a;color:#16a34a}
+    body.reveal-hidden .article-card.is-hidden .hide-btn:hover{background:#f0fdf4}
+
+    footer{text-align:center;padding:24px 20px;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);margin-top:40px}
+
+    @media(max-width:600px){
+      .h-inner,.main{padding-left:14px;padding-right:14px}
+      .hero-title{font-size:1.3rem}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <div>
+      <div class="h-brand">IT News Digest</div>
+      <div class="h-meta">Week 2026-W49 &bull; Nov 30 – Dec 06, 2026</div>
+    </div>
+    <div class="h-controls">
+      <button class="btn" id="reveal-btn" onclick="toggleReveal()">Show hidden</button>
+      <select class="week-sel" id="week-sel" onchange="if(this.value) location.href=this.value">
+        <option value="">&#128337; Archive&hellip;</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<nav class="t-nav"><div class="t-nav-inner"><a href="#windows" class="nav-link" style="--c:#0078D4">Microsoft Windows</a><a href="#azure" class="nav-link" style="--c:#00BCF2">Azure</a><a href="#sharepoint" class="nav-link" style="--c:#036C70">SharePoint</a><a href="#intune" class="nav-link" style="--c:#0F6CBD">Intune</a><a href="#entraid" class="nav-link" style="--c:#6B69D6">Entra ID</a><a href="#m365" class="nav-link" style="--c:#D83B01">Microsoft 365</a><a href="#iru" class="nav-link" style="--c:#7C3AED">Iru MDM (formerly Kandji)</a><a href="#cato" class="nav-link" style="--c:#FF6B35">Cato Networks</a></div></nav>
+
+<main>
+  <div class="week-hero">
+    <div>
+      <div class="hero-title">Week 2026-W49</div>
+      <div class="hero-sub">Nov 30 – Dec 06, 2026</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">43</div>
+      <div class="stat-lbl">Articles</div>
+    </div>
+  </div>
+
+    <section id="windows" class="topic-section">
+      <h2 class="topic-title" style="--c:#0078D4">Microsoft Windows <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="ab7286bf3ac">
+        <div class="article-body">
+          <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/" target="_blank" rel="noopener noreferrer" class="article-title">Post-quantum certificate changes coming to Microsoft Edge</a>
+          <div class="article-meta">blogs.windows.com &bull; Dec 05, 2026</div>
+          <div class="article-summary"><p>Post-quantum certificate changes coming to Microsoft Edge
+Recent developments, including the U.S. National Security Agency’s December 2 advisory, make it clear that moving the web to post-quantum cryptography (PQC) has become more urgent. To protect our customers and their data, we’re accelerating the PQC timeline for Microsoft Edge.
+By March 15, 2027, Edge plans to stop trusting ECDSA P-256 (secp256r1) keys in certification authority (CA) certificates. Edge is also working towards supporting Merkle Tree Certificates for post-quantum authentication in early 2027. These changes also apply to apps using Microsoft WebView2.
+Certificates that chain to an ECDSA P-256 CA
+By March 15, 2027, Edge will stop trusting any site certificate that chains to a CA with an ECDSA P-256 key. Visitors to the site will see a full-page warning.
+To remain trusted, the site needs a replacement certificate whose chain has no ECDSA P-256 CA keys. We recommend sites choose a CA that complies with CNSA 1.0.
+Site owners should check the key of CA certificates in your site’s chain, including the root. If any of them uses ECDSA P-256, ask your hosting provider or CA for a new certificate and deploy it before March 15, 2027. We also strongly recommend these changes to your server:
+- Move the key in your site’s own certificate off ECDSA P-256.
+- Turn on hybrid ML-KEM key agreement with X25519MLKEM768 now, to further protect against attackers who record traffic now to decrypt later.
+Post-quantum authentication with Merkle Tree Certificates
+Hybrid key agreement protects the confidentiality of a connection. A full move to post-quantum cryptography on the web also requires post-quantum authentication through Merkle Tree Certificates (MTCs). We’re working with the Microsoft Trusted Root Program and CAs so that MTCs are available in Edge in early 2027.
+Questions and feedback
+We will share updates in early 2027 via release notes and M365 Message center. To report a problem with how Edge handles a certificate, select Settings and more &gt; Help and feedback &gt; Send feedback.
+The Microsoft Trusted Root Program defines the root store that Edge uses to verify HTTPS certificates. CAs with questions about these changes can email the Microsoft Trusted Root Program at [email protected].</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab7286bf3ac')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="acb63ccc7e4">
+        <div class="article-body">
+          <a href="https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/" target="_blank" rel="noopener noreferrer" class="article-title">Copilot Code (Preview) now available to Windows Insiders: build the tool you’ve been wishing for</a>
+          <div class="article-meta">blogs.windows.com &bull; Dec 04, 2026</div>
+          <div class="article-summary"><p>Copilot Code (Preview) now available to Windows Insiders: build the tool you’ve been wishing for
+Hello Windows Insiders,
+Most of us have a tool we wish existed: a tracker for a side business, a dashboard for the household budget, a study app built from our own notes. With Copilot Code (Preview) in the Copilot app on Windows, you can describe what you want in plain language, and Copilot builds it on your PC, asking questions when it needs more detail and showing a live preview as it works. No coding experience is needed, and if you do code, the code is one click away.
+We recently began rolling out Copilot Code to a portion of Windows Insiders. Starting this week, it’s available to Windows Insiders in the United States and Canada who sign in to the Copilot app with a personal Microsoft account that has a Microsoft 365 Premium or Pro subscription.
+What you can build
+Describe the outcome you want and who it’s for, rather than how to code it. A few prompts to try:
+- “Create a reading tracker with an Add book button and a list of books.”
+- “Build a dashboard that tracks weekly spending by category.”
+- “Create a website for a neighborhood event with a schedule and sign-up form.”
+- “Write a script that sorts the files in my Downloads folder into a folder for each month.”
+You can also start from what you already have: attach spreadsheets, CSV files, PDFs, documents, images, or presentations, paste in text, or open an existing folder on your PC. Turn the rate sheet you keep in Excel into a quote calculator, or your lecture notes into a quiz app that tracks what you keep missing.
+Get started
+- Update the Copilot app from the Microsoft Store to version 157.0.4341.60 or higher.
+- Sign in with a personal Microsoft account that has a Microsoft 365 Premium or Pro subscription.
+- Select Code in the tab switcher in the left side panel.
+- Describe what you want to build and send your request. If Copilot Code asks a few questions first, answer them or go with the suggested option.
+The first time you open Copilot Code, the app downloads about 300 MB of files it needs. This happens only once.
+Build and refine in plain language
+Progress updates show each step Copilot Code takes, and for supported websites and apps, the canvas shows a live preview with the code a click away. To change your project, keep the conversation going, one focused change at a time. If you don’t like where a change went, ask Copilot Code to return to an earlier version.
+Choose how you work together: Interactive (the default) lets you give direction as you go, Plan shows the approach for your review before anything changes, and Automatic handles well-defined tasks with fewer interruptions while your approval settings still apply. Use the model picker to choose a model from Anthropic, OpenAI, or leave it on Auto. Projects are saved on your PC with their conversations, so you can reopen them from Recents or export the files.
+You stay in control
+Copilot Code is designed to ask first and keep you in the loop. It works in the project folder you choose, and by default it asks for your approval before it accesses other locations, connects to the internet, runs a command, or deletes files. A sandbox, on by default for local projects, limits which files and network resources it can reach, and you can decline any step or stop a task at any time.
+Like any AI, Copilot Code can make mistakes, so test what it builds before you rely on it or share it. To learn more, see Copilot Code security considerations.
+What to expect in preview
+- Copilot Code is included with Microsoft 365 Premium and Pro and uses your AI usage allowance.
+- At launch, it’s available only in the United States and Canada.
+- GitHub is optional.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('acb63ccc7e4')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a01a8eeb58e">
+        <div class="article-body">
+          <a href="https://blogs.windows.com/windows-insider/2026/12/04/announcing-new-builds-for-4-december-2026/" target="_blank" rel="noopener noreferrer" class="article-title">Announcing new builds for 4 December 2026</a>
+          <div class="article-meta">blogs.windows.com &bull; Dec 04, 2026</div>
+          <div class="article-summary"><p>Announcing new builds for 4 December 2026
+Hello Windows Insiders,
+Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels.
+New builds this week
+Select your channel below to view its release notes:
+- Beta: Build 26320.10137
+- Experimental: Build 26340.10147
+For those on other specific Windows build versions, here are today’s new builds and release notes:
+- Beta (26H1): Build 28020.3711
+- Experimental (26H1): Build 28120.3722
+- Experimental (Future Platforms): Build 29716.1001
+Notable new features:
+[Taskbar]
+- The improved autohide taskbar feature is rolling back out. It uses tablet posture taskbar support, resulting in improved animations and enhanced functionality. This update delivers a smoother and more responsive experience when hiding and revealing the taskbar.
+- Addressed some small visual issues with how the corners of the app window previews were rendered in certain cases.
+Thanks,
+Stephen and the Windows Insider Program team
+					Tags:</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a01a8eeb58e')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a22cdc75ef8">
+        <div class="article-body">
+          <a href="https://blogs.windows.com/windowsexperience/2026/12/03/2026-a-year-in-recap-windows-accessibility/" target="_blank" rel="noopener noreferrer" class="article-title">2026 – A year in recap – Windows Accessibility</a>
+          <div class="article-meta">blogs.windows.com &bull; Dec 03, 2026</div>
+          <div class="article-summary"><p>2026 – A year in recap – Windows Accessibility
+On this International Day of Persons with Disabilities, we are reflecting on how Windows 11 changed this year, shaped by feedback and insights from the disability community.
+Much of that change shows up in everyday moments. A student working through a problem set, exploring each part of an equation at their own pace. An analyst keeping a spreadsheet in view on one screen while writing a report on another. A parent dictating an email while the TV plays in the next room. Someone setting up a brand-new PC on their own, reading every step on a braille display from the very first screen.
+Behind each of those moments is the same idea. For many people with disabilities, the hardest part of using a PC often isn’t the task itself, but the extra steps and the waiting around it. Those moments aren’t about disability. They’re about design. This year, we set out to design as many of them away as we could, by building what people need directly into Windows so it works the way they do, from setup to the apps they use every day. It’s the same belief we shared in October: a PC should adapt to how you see, read, learn and work, not the other way around. Here’s what we built this year to help you get started independently, work with confidence and make your screen comfortable, and who helped us build it.
+Nothing about us, without us
+The Windows Accessibility team adheres to the disability community’s guiding principle, “nothing about us, without us.” Guided by Microsoft Inclusive Design, we work with our advisory boards for the blind, mobility and hard of hearing communities, who helped us find those extra steps and check that we had removed them.
+Two partners shaped this year in particular. The DAISY Consortium’s MathCAT technology is the foundation for math in Narrator, and DAISY’s braille experts helped guide our braille work. And every month, Blind Information Technology Solutions (BITS), a special interest affiliate of the American Council of the Blind (ACB), assessed our improvements against real-world tasks, so we could see how each one held up in daily use.
+Learn and work independently with Narrator and braille
+It starts at setup. A braille display used to need its own driver, installed once Windows was already running. Narrator now supports braille displays that use the HID standard, so a compatible display connects over USB or Bluetooth with no extra drivers and works from the first screen of Windows setup. Speech during setup isn’t new, but braille is, and it means people who rely on braille alone can choose to set up a new PC on their own.
+From there, we focused on two places where people spend their days: the classroom and the workplace. In both, independence often means getting through the same tasks without extra steps or waiting on someone else.
+For students, math is at the heart of STEM learning, and it has long been one of the hardest subjects to do on their own. When a screen reader announces an equation one symbol at a time, a fraction or an exponent becomes a puzzle you have to rebuild in your head. With Narrator, math is now read with its structure intact: a fraction’s numerator and denominator are read together, and you can explore each part at your own pace by pressing Narrator key + Alt + N and moving through fractions, exponents and roots with the arrow keys. It works in Word and PowerPoint and in supported web content in Microsoft Edge and Google Chrome, in a growing number of languages.
+Diagrams and charts are easier to understand too. Narrator can now work with Copilot on any Windows 11 PC, not just Copilot+ PCs, to describe a single image or everything on your screen. Copilot opens with the image ready, so you can ask what you want to know and follow up with more questions. The image is shared only when you choose to describe it.
+At work, that independence shows up as productivity in the Microsoft 365 apps people use all day.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a22cdc75ef8')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ab77dff2160">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-retires-windows-autopatch-client-broker/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Urges Customers to Remove the Windows Autopatch Client Broker</a>
+          <div class="article-meta">petri.com &bull; Dec 03, 2026</div>
+          <div class="article-summary"><p>Microsoft Urges Customers to Remove the Windows Autopatch Client Broker
+Organizations that overlook legacy management components can end up relying on software that no longer receives support. Reviewing and removing outdated dependencies now can help prevent future troubleshooting challenges and reduce operational risk.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab77dff2160')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a63239c11a7">
+        <div class="article-body">
+          <a href="https://petri.com/windows-11-build-changes-intune-compliance/" target="_blank" rel="noopener noreferrer" class="article-title">Windows 11 Build Number Changes Could Break Some Intune Compliance Policies</a>
+          <div class="article-meta">petri.com &bull; Dec 03, 2026</div>
+          <div class="article-summary"><p>A routine Windows update could unintentionally trigger compliance failures if device-management policies rely on outdated version-number assumptions. Affected devices may be denied access to corporate resources even though they're fully patched and secure.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a63239c11a7')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a5ba83039eb">
+        <div class="article-body">
+          <a href="https://petri.com/windows-admin-center-trusted-launch/" target="_blank" rel="noopener noreferrer" class="article-title">Windows Admin Center Adds Trusted Launch Security Features for Hyper-V VMs</a>
+          <div class="article-meta">petri.com &bull; Dec 02, 2026</div>
+          <div class="article-summary"><p>Attacks that target a virtual machine before the operating system loads can be difficult to detect and investigate. Improved integrity verification could help administrators identify compromised workloads earlier and strengthen trust in critical Windows Server environments.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a5ba83039eb')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a4836d15dfb">
+        <div class="article-body">
+          <a href="https://petri.com/cjis-mfa-requirements-are-you-protecting-every-user/" target="_blank" rel="noopener noreferrer" class="article-title">CJIS MFA Requirements: Are You Protecting Every User?</a>
+          <div class="article-meta">petri.com &bull; Dec 01, 2026</div>
+          <div class="article-summary"><p>CJIS MFA Requirements: Are You Protecting Every User?
+CJIS Security Policy v6.1 requires MFA for non-privileged as well as privileged accounts. Here is where coverage gaps hide, from Windows logons and RDP to contractor access, and why password security matters just as much.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a4836d15dfb')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="azure" class="topic-section">
+      <h2 class="topic-title" style="--c:#00BCF2">Azure <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="aff310e32c3">
+        <div class="article-body">
+          <a href="https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/" target="_blank" rel="noopener noreferrer" class="article-title">From sovereign datacenters to the factory floor: Azure on your terms at Microsoft Ignite 2026</a>
+          <div class="article-meta">azure.microsoft.com &bull; Dec 02, 2026</div>
+          <div class="article-summary"><p>Across industries, customers are rethinking where and how they run AI as it becomes part of their most essential operations. From government agencies and regulated industries to manufacturers and energy providers, organizations need the flexibility to bring AI closer to their data and operations while meeting requirements for security, control, and resilience. Customers need cloud and AI capabilities that can adapt to these requirements, including environments where connectivity is limited or unavailable, and critical operations must continue.
+At Microsoft Ignite 2026, we shared how customers are using Azure to address these needs. Building on our recent advances in digital sovereignty, we introduced capabilities that customers can use to expand local AI, support their operational independence, and bring intelligence into industrial environments. These innovations give customers more choice in where and how they deploy AI, from sovereign datacenters to factory floors.
+Run AI where your data lives
+For organizations working with sensitive data or operating critical systems, bringing AI closer to their data creates new opportunities. It also requires infrastructure that can support AI models and agents while giving customers control over how they are deployed, managed, and protected.
+Foundry Local is now generally available on Azure Local, enabling organizations to evaluate and run AI models from an expanding catalog alongside their data, including in supported disconnected environments. New capabilities also expand what developers can build locally. Agentic Retrieval enables AI applications to access and use enterprise knowledge through local ingestion, indexing, and search. Agent Service, now in preview, enables developers to build and orchestrate agents within their own environments, with greater control over how those agents operate.
+For organizations running larger AI models or more demanding inference workloads, Azure Local is expanding support to help customers run large-scale, multi-GPU inference and agent workloads closer to their data. They can choose hardware from Dell, HPE, and Lenovo as validated systems become available.
+Protecting sensitive workloads is equally important. Confidential virtual machines powered by AMD SEV-SNP are generally available on Azure Local with supported hardware configurations, providing hardware-based capabilities designed to help protect sensitive workloads and data in use. For AI workloads, this can help safeguard valuable model IP, along with customer prompts, grounding data, credentials, and other sensitive information during inference. Confidential GPUs are coming soon to public preview, extending protection to GPU-accelerated AI workloads, while Intel TDX-based confidential VMs are expected in preview early next year.
+Keep your data and code inside your boundary
+For customers operating under strict sovereignty or continuity requirements, infrastructure is only part of the equation. They also need the data services, development tools, and the flexibility to operate applications within environments they control.
+SQL Server is generally available on Azure Local for connected and disconnected environments, and DocumentDB and Blob Storage on Azure Local are now in preview. Together, these services enable organizations to build data-driven and AI-powered applications while keeping sensitive information within their environment.
+GitHub Enterprise Local is now generally available, bringing GitHub Enterprise Server to Azure Local as a prebuilt virtual appliance. Repositories, CI/CD workflows, and development artifacts stay within the organization’s own infrastructure and security boundaries. In connected environments, developers can use GitHub Copilot with locally hosted repositories. In disconnected environments, Foundry Local supports AI-assisted development with locally hosted models.
+Customer requirements can change as regulations, security conditions, or connectivity needs evolve.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aff310e32c3')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a0d62f1f2c8">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-recovery-option-azure-windows-vms/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Adds New Recovery Option for Unbootable Azure Windows VMs</a>
+          <div class="article-meta">petri.com &bull; Dec 01, 2026</div>
+          <div class="article-summary"><p>A boot failure can quickly turn into an extended outage when administrators lose access to critical recovery tools. Microsoft’s new Azure capability could help organizations restore affected Windows workloads faster and reduce the operational burden of manual VM repair.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a0d62f1f2c8')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a3c0cc44e51">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNNndFcUx2TXNkSGppTUxvUG1kTHRpSU55TVBNcWhaMkp0eEl6djJQbEhlWFRqYWZmTzExTThmaFEyUkdXM3l1U01JcFFKWWZvNXdqSDBIWXpZbFNBTVlqNmRsbVdOX1lBaVVIYjVwUTVxRHV2Vy1qZm9abTdBMWdRWWQ5bkUtNFdIOWJFMlN0VDJpUFFhOFZzTUVnRktudnlvRU4yRm1IbTBIb3BwQ2Z3?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">OCI Pricing vs AWS &amp; Azure: From $0.01/hr, 10TB Free Egress - shattered.io</a>
+          <div class="article-meta">shattered.io &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>OCI Pricing vs AWS &amp; Azure: From $0.01/hr, 10TB Free Egress&amp;nbsp;&amp;nbsp;shattered.io</p><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNNndFcUx2TXNkSGppTUxvUG1kTHRpSU55TVBNcWhaMkp0eEl6djJQbEhlWFRqYWZmTzExTThmaFEyUkdXM3l1U01JcFFKWWZvNXdqSDBIWXpZbFNBTVlqNmRsbVdOX1lBaVVIYjVwUTVxRHV2Vy1qZm9abTdBMWdRWWQ5bkUtNFdIOWJFMlN0VDJpUFFhOFZzTUVnRktudnlvRU4yRm1IbTBIb3BwQ2Z3?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a3c0cc44e51')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a7c04792f30">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNVTRfTDFqY2cwMUd3RUNWcndVVDlpNkt2aXEwT0h2c1hiQ29mZGotekJyUUtDYUpLVml5aTVLaW1lbmxTYUF5NGxXQkpkV1V2WnpWT3VUQXJoTlpvUmNnZFhwNmJ1WEJ0Y01IYlhLRGNkSGhCczFSVUtvWm5CQmlWQzZjelZ5YjgzOGxMemNndVdDT3ZUcFItN3ROU05CbG0x?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">CPI | EU Set to Target Amazon, Microsoft Cloud Units Under Digital Rules - PYMNTS.com</a>
+          <div class="article-meta">PYMNTS.com &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>CPI | EU Set to Target Amazon, Microsoft Cloud Units Under Digital Rules&amp;nbsp;&amp;nbsp;PYMNTS.com</p><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNVTRfTDFqY2cwMUd3RUNWcndVVDlpNkt2aXEwT0h2c1hiQ29mZGotekJyUUtDYUpLVml5aTVLaW1lbmxTYUF5NGxXQkpkV1V2WnpWT3VUQXJoTlpvUmNnZFhwNmJ1WEJ0Y01IYlhLRGNkSGhCczFSVUtvWm5CQmlWQzZjelZ5YjgzOGxMemNndVdDT3ZUcFItN3ROU05CbG0x?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a7c04792f30')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="abd917f05a7">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ0dhSjRkd0h1eUZ6UFJIX2lzWkxSZTluN3RIZ05ScXhhY1VyUDZjTGFhZ3VyaVh2M2RLYXZBQ2YtZUYzSDNJZFpTNGRLdGJMQWZsVmhCNnpLNFBjVk0tdFBJSHpjeFhsbXBwQVN0dWJ3cTVNcmNzbHZmb2szSWNRVkVMVzNUTTltRHRRZ0lJbXRGQUFkTDNjRjl2SkJNcHQybjZEcA?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft’s (MSFT) Cloud Momentum Appears Priced In for 2027 - Yahoo Finance</a>
+          <div class="article-meta">Yahoo Finance &bull; Dec 04, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft’s (MSFT) Cloud Momentum Appears Priced In for 2027&amp;nbsp;&amp;nbsp;Yahoo Finance</p><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ0dhSjRkd0h1eUZ6UFJIX2lzWkxSZTluN3RIZ05ScXhhY1VyUDZjTGFhZ3VyaVh2M2RLYXZBQ2YtZUYzSDNJZFpTNGRLdGJMQWZsVmhCNnpLNFBjVk0tdFBJSHpjeFhsbXBwQVN0dWJ3cTVNcmNzbHZmb2szSWNRVkVMVzNUTTltRHRRZ0lJbXRGQUFkTDNjRjl2SkJNcHQybjZEcA?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('abd917f05a7')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a65625bbd1e">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOUG1XbUR0ZEprT1JPOEQ1ZFNjN1pLLVBGWlZRVTJCS3NUcXNiY3pHY21LSkZVemMtQ3ZEV1ZRVFpHLWZLLWFvOWZBQ2NuX2hPMHp6OE9KUjdTZy1na2lkTmk5RnV0UlVYOTJ0TS1tRzZaM1NyREdfT1pmX1VacDczcTh6SVFWUlVIV0xqSzIyNktIXzlvSkNUU2RMWFVfbGJ2LXlSVkNqdWtUdXNINC1KUVhXakxXQUxDX000UVNnUU1keGd5X0E5Zmh0ZlU?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Deploy AI on your terms with capabilities announced at Ignite - Microsoft Azure</a>
+          <div class="article-meta">Microsoft Azure &bull; Dec 02, 2026</div>
+          <div class="article-summary snippet"><p>Deploy AI on your terms with capabilities announced at Ignite&amp;nbsp;&amp;nbsp;Microsoft Azure</p><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOUG1XbUR0ZEprT1JPOEQ1ZFNjN1pLLVBGWlZRVTJCS3NUcXNiY3pHY21LSkZVemMtQ3ZEV1ZRVFpHLWZLLWFvOWZBQ2NuX2hPMHp6OE9KUjdTZy1na2lkTmk5RnV0UlVYOTJ0TS1tRzZaM1NyREdfT1pmX1VacDczcTh6SVFWUlVIV0xqSzIyNktIXzlvSkNUU2RMWFVfbGJ2LXlSVkNqdWtUdXNINC1KUVhXakxXQUxDX000UVNnUU1keGd5X0E5Zmh0ZlU?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a65625bbd1e')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="aa3945d6bdd">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9oZ1kzLUVFeDBWT1RBNTNHZzRFZUJnVmpOMDZSSEZPdWFpemctX0J1Tmt1ZWxmV2pVQTNsd3c1dFp6X3F3UUNocFRxVFBxSUdYTVJpOERiQ05OVmVRU1RlendGUkE3d01KWFZRZTd5enI1TFd0ZjN3SVEwZmo?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Snowflake expands Microsoft Azure deal to billions of dollars - Cloud Computing News</a>
+          <div class="article-meta">Cloud Computing News &bull; Dec 04, 2026</div>
+          <div class="article-summary snippet"><p>Snowflake expands Microsoft Azure deal to billions of dollars&amp;nbsp;&amp;nbsp;Cloud Computing News</p><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9oZ1kzLUVFeDBWT1RBNTNHZzRFZUJnVmpOMDZSSEZPdWFpemctX0J1Tmt1ZWxmV2pVQTNsd3c1dFp6X3F3UUNocFRxVFBxSUdYTVJpOERiQ05OVmVRU1RlendGUkE3d01KWFZRZTd5enI1TFd0ZjN3SVEwZmo?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aa3945d6bdd')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a476323f78b">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNOTMwTWV4MkhtWjAtNE5zQmEzUERGUEE4a01mN1V4dWhKNXZ4VENHUlVMMXI0Ry1WdENaMEwwYUNjaUxGc2tyRXF2QjdhWG52bURDNVNfdkFpOEVSNkNPSzZQdlJKbnZwUmdJb1RSMmNEbDZXTlRtLV9QQzIyUUtlLTBUX3JIb0l5QnRaQ2xTQ1JIeUVGMmc?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Snowflake Expands Microsoft Collaboration with Multi-Billion Dollar Commitment to Accelerate the Agentic Enterprise - Snowflake</a>
+          <div class="article-meta">Snowflake &bull; Dec 02, 2026</div>
+          <div class="article-summary snippet"><p>Snowflake Expands Microsoft Collaboration with Multi-Billion Dollar Commitment to Accelerate the Agentic Enterprise&amp;nbsp;&amp;nbsp;Snowflake</p><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNOTMwTWV4MkhtWjAtNE5zQmEzUERGUEE4a01mN1V4dWhKNXZ4VENHUlVMMXI0Ry1WdENaMEwwYUNjaUxGc2tyRXF2QjdhWG52bURDNVNfdkFpOEVSNkNPSzZQdlJKbnZwUmdJb1RSMmNEbDZXTlRtLV9QQzIyUUtlLTBUX3JIb0l5QnRaQ2xTQ1JIeUVGMmc?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a476323f78b')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="sharepoint" class="topic-section">
+      <h2 class="topic-title" style="--c:#036C70">SharePoint <span class="count">(3)</span></h2>
+      <div class="article-card" data-id="a48dcd248ef">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFAzWXhralVucjFWbFUwRGNLdXJjOVVoYlZscTZHSWZmY3hOOUZPaVMxejhhQnRpMDBEMlQzX3pHdGtTUXNjNHRia2xZVFVQVkk4Z2c3VzByemR5Q19TTmNvNEZZYkE5QzVDRnU1cFJMM1hwN3VJUkRz0gF3QVVfeXFMUDNZeGtqVW5yMVZsVTBEY0t1cmM5VWhiVmxxNkdJZmZjeE45Rk9pUzF6OGFCdGkwMEQyVDNfekd0a1NRc2M0dGJrbFlUVVBWSThnZzdXMHJ6ZHlDX1NOY280RlliQTlDNUNGdTVwUkwzWHA3dUlSRHM?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft 365 Copilot Flaws Allow Zero-Click Data Theft Through Emails, OneDrive and SharePoint - Cyber Press</a>
+          <div class="article-meta">Cyber Press &bull; Dec 04, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft 365 Copilot Flaws Allow Zero-Click Data Theft Through Emails, OneDrive and SharePoint&amp;nbsp;&amp;nbsp;Cyber Press</p><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFAzWXhralVucjFWbFUwRGNLdXJjOVVoYlZscTZHSWZmY3hOOUZPaVMxejhhQnRpMDBEMlQzX3pHdGtTUXNjNHRia2xZVFVQVkk4Z2c3VzByemR5Q19TTmNvNEZZYkE5QzVDRnU1cFJMM1hwN3VJUkRz0gF3QVVfeXFMUDNZeGtqVW5yMVZsVTBEY0t1cmM5VWhiVmxxNkdJZmZjeE45Rk9pUzF6OGFCdGkwMEQyVDNfekd0a1NRc2M0dGJrbFlUVVBWSThnZzdXMHJ6ZHlDX1NOY280RlliQTlDNUNGdTVwUkwzWHA3dUlSRHM?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a48dcd248ef')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a3828194ec1">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxNOUkyQ1lVakZSaV8zeG4zeEhPM0h0clltSWJpeDA1N1lJa3F1am1Cck55b3RLOVRZTEJaWWpfck5UUnZuV3JqSWYyQ2NrcDBvakpnXzZjNmlBZHlMeU9XX0tJUk5vVy0wcGpYZFU5LVItZTJQczhlRnRHZ1F2cEVsdGtnaUNsQkFCU1hoWjl3bDVDRlhyZUt1WUp0N2tQSk9vNlN2dWF2aERHeTdybHQ2alZRbkRLamRwZnpMQWV4aFNxRmhqV1FaLUJYYVd4Zw?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">The latest Microsoft outage won’t be the last – incident response must catch up - IT Pro</a>
+          <div class="article-meta">IT Pro &bull; Dec 01, 2026</div>
+          <div class="article-summary snippet"><p>The latest Microsoft outage won’t be the last – incident response must catch up&amp;nbsp;&amp;nbsp;IT Pro</p><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxNOUkyQ1lVakZSaV8zeG4zeEhPM0h0clltSWJpeDA1N1lJa3F1am1Cck55b3RLOVRZTEJaWWpfck5UUnZuV3JqSWYyQ2NrcDBvakpnXzZjNmlBZHlMeU9XX0tJUk5vVy0wcGpYZFU5LVItZTJQczhlRnRHZ1F2cEVsdGtnaUNsQkFCU1hoWjl3bDVDRlhyZUt1WUp0N2tQSk9vNlN2dWF2aERHeTdybHQ2alZRbkRLamRwZnpMQWV4aFNxRmhqV1FaLUJYYVd4Zw?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a3828194ec1')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ad5d97fbe4e">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQV3RrTlVlRDFHZzZ2OG12ZG9BN0RPUmtQZ1pyM1NuT3I1RmpJUFVYZW9LTXMwRWVvRzRVSzZYVDJBLVNqTUdoeGJERFQ2SXZkck1SS1BWMm9EcVNzVEdidkVKTjV5akJuZnNBRWRrYlNGTi1WZEk0dEtoeXN1ZFRrd3BsMldEM2VnM0pOV0tudW50YUU?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">MadApe phishing kit steals Microsoft 365 access without ever asking for a password - Help Net Security</a>
+          <div class="article-meta">Help Net Security &bull; Nov 30, 2026</div>
+          <div class="article-summary snippet"><p>MadApe phishing kit steals Microsoft 365 access without ever asking for a password&amp;nbsp;&amp;nbsp;Help Net Security</p><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQV3RrTlVlRDFHZzZ2OG12ZG9BN0RPUmtQZ1pyM1NuT3I1RmpJUFVYZW9LTXMwRWVvRzRVSzZYVDJBLVNqTUdoeGJERFQ2SXZkck1SS1BWMm9EcVNzVEdidkVKTjV5akJuZnNBRWRrYlNGTi1WZEk0dEtoeXN1ZFRrd3BsMldEM2VnM0pOV0tudW50YUU?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ad5d97fbe4e')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="intune" class="topic-section">
+      <h2 class="topic-title" style="--c:#0F6CBD">Intune <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="a63239c11a7">
+        <div class="article-body">
+          <a href="https://petri.com/windows-11-build-changes-intune-compliance/" target="_blank" rel="noopener noreferrer" class="article-title">Windows 11 Build Number Changes Could Break Some Intune Compliance Policies</a>
+          <div class="article-meta">petri.com &bull; Dec 03, 2026</div>
+          <div class="article-summary"><p>A routine Windows update could unintentionally trigger compliance failures if device-management policies rely on outdated version-number assumptions. Affected devices may be denied access to corporate resources even though they're fully patched and secure.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a63239c11a7')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a4175735058">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-intune-byod-enrollment/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Makes Web-Based Enrollment the Preferred BYOD Experience in Intune</a>
+          <div class="article-meta">petri.com &bull; Dec 01, 2026</div>
+          <div class="article-summary"><p>Complicated enrollment processes can discourage employees from registering personal devices for work, creating compliance gaps and reducing IT visibility. Microsoft's updated enrollment flow aims to make BYOD onboarding easier while maintaining protections for corporate data.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a4175735058')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a9270813f43">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQYnpxX0RDQzZOX1NwdU44UEI4UzVxTmlhcEV6SHdSN3c4TGJTWVdORTl5dUJKUGtjVHJndFpLR0ZsQjFlRWVFanRRcWhkeVVwczZyRnhlemNwdy1vQnJRUk1JODlnTFNxdDBOT3ppLXdTUmk5NjVoc2JCNzBIaXprdmRoZ0F3SkNyanprM0xXU3E5cTNuVzlqUU01YmVDYkk1Ums5aU53?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">What’s new in Microsoft Security: December 2026 - Microsoft</a>
+          <div class="article-meta">Microsoft &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>What’s new in Microsoft Security: December 2026&amp;nbsp;&amp;nbsp;Microsoft</p><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQYnpxX0RDQzZOX1NwdU44UEI4UzVxTmlhcEV6SHdSN3c4TGJTWVdORTl5dUJKUGtjVHJndFpLR0ZsQjFlRWVFanRRcWhkeVVwczZyRnhlemNwdy1vQnJRUk1JODlnTFNxdDBOT3ppLXdTUmk5NjVoc2JCNzBIaXprdmRoZ0F3SkNyanprM0xXU3E5cTNuVzlqUU01YmVDYkk1Ums5aU53?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a9270813f43')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="af3f055068e">
+        <div class="article-body">
+          <a href="https://petri.com/windows-11-build-changes-intune-compliance/" target="_blank" rel="noopener noreferrer" class="article-title">Windows 11 Build Number Changes Could Break Some Intune Compliance Policies - Petri IT Knowledgebase</a>
+          <div class="article-meta">Petri IT Knowledgebase &bull; Dec 03, 2026</div>
+          <div class="article-summary"><p>A routine Windows update could unintentionally trigger compliance failures if device-management policies rely on outdated version-number assumptions. Affected devices may be denied access to corporate resources even though they're fully patched and secure.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('af3f055068e')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a7bbcb6dd61">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxNN2piN2JVSHc3d0tQZkRhUzlNRFpCLXpFSmkzR0pHcnhaTUI1UGZzWnRiUzNBWlpHS2FxN2w5dmZIVVJCcmJlYS1KU2w2TGNfZml6NzdReUpWRFZZWlZwUFc0SDY0V1pocVg3WDQ3QkV3UG5fVWxSbGx6MzVRenFERWFYSklLWFJsV1gyclBnNA?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Intune to Default to Web-Based BYOD Enrollment for iPhones and iPads - Redmondmag.com</a>
+          <div class="article-meta">Redmondmag.com &bull; Nov 30, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft Intune to Default to Web-Based BYOD Enrollment for iPhones and iPads&amp;nbsp;&amp;nbsp;Redmondmag.com</p><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxNN2piN2JVSHc3d0tQZkRhUzlNRFpCLXpFSmkzR0pHcnhaTUI1UGZzWnRiUzNBWlpHS2FxN2w5dmZIVVJCcmJlYS1KU2w2TGNfZml6NzdReUpWRFZZWlZwUFc0SDY0V1pocVg3WDQ3QkV3UG5fVWxSbGx6MzVRenFERWFYSklLWFJsV1gyclBnNA?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a7bbcb6dd61')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a2ce380e1e4">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPc3FrOFpyUlBTb2pHVDNTT3RYSWl4OUtqN1NselN1R2Y4aVc4WXZnNkN6VXNEUVNaa0F1YmVtUWlVTTZDNV9zbXowU2tCOXlELWZCTVhMcjVad0poSUpFQ0hXQ3Y5VHUwcDZEbGlFN3ZBU1FRR0d3VFI5aF8tLWl3bEIteWlNbGRQcG9UbU1ZdkQxek5CZVNWMjdudUR1UUE2cXNPZGFGV1lONlVtTDRXWDJ5czJDbDN1QWg0Yjd3?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Windows 11 counts past 9999 and catches Intune policies short - The Register</a>
+          <div class="article-meta">The Register &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>Windows 11 counts past 9999 and catches Intune policies short&amp;nbsp;&amp;nbsp;The Register</p><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPc3FrOFpyUlBTb2pHVDNTT3RYSWl4OUtqN1NselN1R2Y4aVc4WXZnNkN6VXNEUVNaa0F1YmVtUWlVTTZDNV9zbXowU2tCOXlELWZCTVhMcjVad0poSUpFQ0hXQ3Y5VHUwcDZEbGlFN3ZBU1FRR0d3VFI5aF8tLWl3bEIteWlNbGRQcG9UbU1ZdkQxek5CZVNWMjdudUR1UUE2cXNPZGFGV1lONlVtTDRXWDJ5czJDbDN1QWg0Yjd3?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a2ce380e1e4')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a6e14d7fe15">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMiREFVX3lxTFA0SWl5cUY4YndmaEVTYk8yX0ZtNGF4a2FiM3d5WWxZQXpJelliZWlaY2p3RzBMQkkwN2VkUkZrRlF2WkJT?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft warns Intune admins: Windows 11 has outgrown .9999 - Digg</a>
+          <div class="article-meta">Digg &bull; Dec 04, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft warns Intune admins: Windows 11 has outgrown .9999&amp;nbsp;&amp;nbsp;Digg</p><a href="https://news.google.com/rss/articles/CBMiREFVX3lxTFA0SWl5cUY4YndmaEVTYk8yX0ZtNGF4a2FiM3d5WWxZQXpJelliZWlaY2p3RzBMQkkwN2VkUkZrRlF2WkJT?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a6e14d7fe15')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a0b27cb628a">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-intune-byod-enrollment/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Makes Web-Based Enrollment the Preferred BYOD Experience in Intune - Petri IT Knowledgebase</a>
+          <div class="article-meta">Petri IT Knowledgebase &bull; Dec 01, 2026</div>
+          <div class="article-summary"><p>Complicated enrollment processes can discourage employees from registering personal devices for work, creating compliance gaps and reducing IT visibility. Microsoft's updated enrollment flow aims to make BYOD onboarding easier while maintaining protections for corporate data.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a0b27cb628a')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="entraid" class="topic-section">
+      <h2 class="topic-title" style="--c:#6B69D6">Entra ID <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="ae74ae08ca4">
+        <div class="article-body">
+          <a href="https://petri.com/device-code-phishing-entra-id-device-registrations/" target="_blank" rel="noopener noreferrer" class="article-title">Device Code Phishing Attack Abused Entra ID Device Registrations</a>
+          <div class="article-meta">petri.com &bull; Dec 04, 2026</div>
+          <div class="article-summary"><p>Identity attacks no longer require stolen passwords or malware to succeed. A single deceptive authentication request can give attackers a persistent foothold in Microsoft 365, making device registrations and token activity just as important to monitor as user sign-ins.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ae74ae08ca4')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ab848bf81f0">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-entra-id-captcha-protection-mfa/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Adds Risk-Based CAPTCHA Checks to Entra ID SMS and Voice MFA</a>
+          <div class="article-meta">petri.com &bull; Dec 02, 2026</div>
+          <div class="article-summary"><p>Organizations that continue to rely on SMS and voice verification face growing abuse from automated attacks that can drive up costs and increase account security risks. Microsoft's new safeguards add another layer of protection while customers prepare for a broader shift toward phishing-resistant authentication methods.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab848bf81f0')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ad070e92955">
+        <div class="article-body">
+          <a href="https://www.theregister.com/security/2026/12/04/microsoft-365-phishers-make-themselves-at-home-in-hundreds-of-corporate-networks/5314595" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft 365 phishers make themselves at home in hundreds of corporate networks</a>
+          <div class="article-meta">theregister.com &bull; Dec 04, 2026</div>
+          <div class="article-summary"><p>AI
+- MPs probe the price of Britain's AI infrastructure ambitions Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities
+- AI-wielding crooks help themselves to DoorDash user data Delivery giant turns the same technology against intruders, but won't say how many people were affected
+- CPU collab releases sovereign server for European AI Systems powered by French CPUs and Dutch AI accelerators
+- Socket polishes RubyGems to make packages nearly flawless Not every flaw can be fixed, and not every fix is free
+- Waymo promises extra Zen ride with AMD tie-up Google-backed robotaxi service to deploy embedded x86 processors in its vehicles
+Infosec
+- Attackers batter open source medical record system a day after bugs disclosed If you use OpenEMR, update to the latest fixed version ASAP
+- Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness Three-month deadline set to raise resilience of web infrastructure
+- AI-wielding crooks help themselves to DoorDash user data Delivery giant turns the same technology against intruders, but won't say how many people were affected
+- Microsoft 365 phishers make themselves at home in hundreds of corporate networks Password resets alone won't evict crooks who've registered their own devices in victims' Entra ID environments
+- Eurocops crack cash-cleaning platform used by Conti, Trickbot, arrest 4 Russia-speaking SEVA service allegedly laundered billions of dollars worth of criminal transactions
+FOSS
+- Good news, everyone! Fortnite on Linux is in beta Commercial reality pushes for signed, sealed kernels and more
+- Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+- Tiny Hat puts old PCs back in the game Lightweight Arch-based distro bundles retro emulators alongside tools for making your own diversions
+- XNU Linux: macOS running under Arm64 Linux Another day, another bot-assisted project breaking boundaries
+- Fancy a taste of Mint 27? It's just gone into testing – and its Wayland session has graduated A seasonal gift for the bold, but we suggest waiting for the release – or a month or two after
+- AI won't kill open source. It'll just work the maintainers into the ground What do we need? Fewer bad bug reports, lots more money, lots more fixes, and lots more help</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ad070e92955')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a68afd69bd3">
+        <div class="article-body">
+          <a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" target="_blank" rel="noopener noreferrer" class="article-title">HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access</a>
+          <div class="article-meta">thehackernews.com &bull; Dec 02, 2026</div>
+          <div class="article-summary"><p>Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information.
+The vulnerabilities are listed below -
+- CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that could allow an unauthenticated attacker with network access to log in to the appliance over SSH and gain full administrative control of the affected appliance.
+- CVE-2026-137286 (CVSS score: 10.0) - A hard-coded credentials vulnerability that could allow an unauthenticated remote attacker to obtain and/or modify sensitive information from the affected system.
+Also patched are a number of other critical- and high-severity flaws -
+- CVE-2026-137287 (CVSS score: 9.9) - A privilege escalation vulnerability in the API layer that could allow a low-privileged authenticated remote attacker to gain administrative access to the affected system.
+- CVE-2026-137288 (CVSS score: 9.9) - Multiple command injection vulnerabilities that could allow a low-privileged authenticated attacker with network access to gain unauthorized access to an internal service, allowing them to view and modify the information it handles, and to disrupt the affected service.
+- CVE-2026-137289 (CVSS score: 9.8) - Multiple insecure deserialization vulnerabilities in the API endpoint that could allow an unauthenticated attacker to circumvent existing authentication controls and gain unauthorized access to sensitive information and resources on the affected system and adjacent hosts.
+- CVE-2026-137290 (CVSS score: 9.6) - A server-side request forgery (SSRF) vulnerability in the API that could allow a remote attacker authenticated with low privileges to obtain and/or modify sensitive information from the affected system.
+- CVE-2026-137291 (CVSS score: 9.3) - An authentication bypass vulnerability in the API that could allow an unauthenticated remote attacker to circumvent existing authentication controls and gain unauthorized read-write access to the sensitive system information.
+- CVE-2026-137292 (CVSS score: 9.3) - A cross-site request forgery (CSRF) vulnerability in the web-based management interface that could allow an unauthenticated remote attacker to perform actions on behalf of an authenticated user, when certain preconditions are met.
+- CVE-2026-137293 (CVSS score: 9.3) - An authentication bypass vulnerability in the API that could allow an unauthenticated remote attacker to send arbitrary email messages on behalf of the affected system.
+- CVE-2026-137294 (CVSS score: 9.1) - A hard-coded credentials vulnerability that could allow an unauthenticated remote attacker to gain unauthorized access to the affected system.
+- CVE-2026-137295 (CVSS score: 9.1) - A broken authentication controls vulnerability that could allow an unauthenticated remote attacker to gain unauthorized access to the affected system and modify the configuration of managed devices.
+- CVE-2026-137296 (CVSS score: 9.0) - An authentication bypass vulnerability in the API that could allow an unauthenticated remote attacker to gain unauthorized access to the affected system.
+- CVE-2026-137297 (CVSS score: 8.3) - Multiple command injection vulnerabilities in the API endpoint that could allow a remote low-privilege authenticated attacker to perform actions on the underlying system and execute arbitrary commands on the underlying host with elevated privileges.
+HPE noted that all the vulnerabilities were internally discovered, and that they affect Networking Central On-Premises (COP) versions 2.5.8.12 and below. Patches for the shortcomings have been released in version 2.5.8.13.
+The company said it's not aware of any of the flaws being exploited in the wild.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a68afd69bd3')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ab96fa9b461">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9BTXM3OURfOG1hLVZPbXRFbUlzbENsOG1QTGJ3a0ZneHBSTUF1cC1pSEpGaEtBNTQ4Q0tnaVMzR0Z5cTRkcEdVczMwY285VUI0bU5hbXBQbHdQTUhrRHR1dkZoa3BQXzNzZk5pMUhJWkp1c2Frek9MWg?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations - Huntress</a>
+          <div class="article-meta">Huntress &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations&amp;nbsp;&amp;nbsp;Huntress</p><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9BTXM3OURfOG1hLVZPbXRFbUlzbENsOG1QTGJ3a0ZneHBSTUF1cC1pSEpGaEtBNTQ4Q0tnaVMzR0Z5cTRkcEdVczMwY285VUI0bU5hbXBQbHdQTUhrRHR1dkZoa3BQXzNzZk5pMUhJWkp1c2Frek9MWg?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab96fa9b461')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a9270813f43">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQYnpxX0RDQzZOX1NwdU44UEI4UzVxTmlhcEV6SHdSN3c4TGJTWVdORTl5dUJKUGtjVHJndFpLR0ZsQjFlRWVFanRRcWhkeVVwczZyRnhlemNwdy1vQnJRUk1JODlnTFNxdDBOT3ppLXdTUmk5NjVoc2JCNzBIaXprdmRoZ0F3SkNyanprM0xXU3E5cTNuVzlqUU01YmVDYkk1Ums5aU53?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">What’s new in Microsoft Security: December 2026 - Microsoft</a>
+          <div class="article-meta">Microsoft &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>What’s new in Microsoft Security: December 2026&amp;nbsp;&amp;nbsp;Microsoft</p><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQYnpxX0RDQzZOX1NwdU44UEI4UzVxTmlhcEV6SHdSN3c4TGJTWVdORTl5dUJKUGtjVHJndFpLR0ZsQjFlRWVFanRRcWhkeVVwczZyRnhlemNwdy1vQnJRUk1JODlnTFNxdDBOT3ppLXdTUmk5NjVoc2JCNzBIaXprdmRoZ0F3SkNyanprM0xXU3E5cTNuVzlqUU01YmVDYkk1Ums5aU53?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a9270813f43')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a3cd683f1dc">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOeHJNWUZfYzB1NnlhZTFQY1FlNGpxWkZLdkphMUdOR2Q4Qy1OeEJPYVBpV1RvTzN6RnpXSk1sRkh5c1NZTUltRXhPd3o0Vmk4TnppMXZrVDg2Qm9wME5TblRYeG9hR09nTnFZeTZiMVgySy1Qclk1WDBLazBiSDJUc0RpeE5ncjgxYjNLRXp4TEg2eWxBVHAtUnZ2aUtvdw?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Entra ID SMS sign-in vulnerability poses security risks - MSSP Alert</a>
+          <div class="article-meta">MSSP Alert &bull; Dec 04, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft Entra ID SMS sign-in vulnerability poses security risks&amp;nbsp;&amp;nbsp;MSSP Alert</p><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOeHJNWUZfYzB1NnlhZTFQY1FlNGpxWkZLdkphMUdOR2Q4Qy1OeEJPYVBpV1RvTzN6RnpXSk1sRkh5c1NZTUltRXhPd3o0Vmk4TnppMXZrVDg2Qm9wME5TblRYeG9hR09nTnFZeTZiMVgySy1Qclk1WDBLazBiSDJUc0RpeE5ncjgxYjNLRXp4TEg2eWxBVHAtUnZ2aUtvdw?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a3cd683f1dc')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a8d2313a560">
+        <div class="article-body">
+          <a href="https://www.theregister.com/security/2026/12/04/microsoft-365-phishers-make-themselves-at-home-in-hundreds-of-corporate-networks/5314595" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft 365 phishers make themselves at home in hundreds of corporate networks - The Register</a>
+          <div class="article-meta">The Register &bull; Dec 04, 2026</div>
+          <div class="article-summary"><p>AI
+- MPs probe the price of Britain's AI infrastructure ambitions Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities
+- AI-wielding crooks help themselves to DoorDash user data Delivery giant turns the same technology against intruders, but won't say how many people were affected
+- CPU collab releases sovereign server for European AI Systems powered by French CPUs and Dutch AI accelerators
+- Socket polishes RubyGems to make packages nearly flawless Not every flaw can be fixed, and not every fix is free
+- Waymo promises extra Zen ride with AMD tie-up Google-backed robotaxi service to deploy embedded x86 processors in its vehicles
+Infosec
+- Attackers batter open source medical record system a day after bugs disclosed If you use OpenEMR, update to the latest fixed version ASAP
+- Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness Three-month deadline set to raise resilience of web infrastructure
+- AI-wielding crooks help themselves to DoorDash user data Delivery giant turns the same technology against intruders, but won't say how many people were affected
+- Microsoft 365 phishers make themselves at home in hundreds of corporate networks Password resets alone won't evict crooks who've registered their own devices in victims' Entra ID environments
+- Eurocops crack cash-cleaning platform used by Conti, Trickbot, arrest 4 Russia-speaking SEVA service allegedly laundered billions of dollars worth of criminal transactions
+FOSS
+- Good news, everyone! Fortnite on Linux is in beta Commercial reality pushes for signed, sealed kernels and more
+- Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+- Tiny Hat puts old PCs back in the game Lightweight Arch-based distro bundles retro emulators alongside tools for making your own diversions
+- XNU Linux: macOS running under Arm64 Linux Another day, another bot-assisted project breaking boundaries
+- Fancy a taste of Mint 27? It's just gone into testing – and its Wayland session has graduated A seasonal gift for the bold, but we suggest waiting for the release – or a month or two after
+- AI won't kill open source. It'll just work the maintainers into the ground What do we need? Fewer bad bug reports, lots more money, lots more fixes, and lots more help</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a8d2313a560')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="m365" class="topic-section">
+      <h2 class="topic-title" style="--c:#D83B01">Microsoft 365 <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="ab848bf81f0">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-entra-id-captcha-protection-mfa/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Adds Risk-Based CAPTCHA Checks to Entra ID SMS and Voice MFA</a>
+          <div class="article-meta">petri.com &bull; Dec 02, 2026</div>
+          <div class="article-summary"><p>Organizations that continue to rely on SMS and voice verification face growing abuse from automated attacks that can drive up costs and increase account security risks. Microsoft's new safeguards add another layer of protection while customers prepare for a broader shift toward phishing-resistant authentication methods.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab848bf81f0')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a4836d15dfb">
+        <div class="article-body">
+          <a href="https://petri.com/cjis-mfa-requirements-are-you-protecting-every-user/" target="_blank" rel="noopener noreferrer" class="article-title">CJIS MFA Requirements: Are You Protecting Every User?</a>
+          <div class="article-meta">petri.com &bull; Dec 01, 2026</div>
+          <div class="article-summary"><p>CJIS MFA Requirements: Are You Protecting Every User?
+CJIS Security Policy v6.1 requires MFA for non-privileged as well as privileged accounts. Here is where coverage gaps hide, from Windows logons and RDP to contractor access, and why password security matters just as much.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a4836d15dfb')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="abf72c1965b">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQREkzU2w3cThYc3ZGWmZORWhPUUF3eDZvU3NjQXRlb1pMb3ZlQUI4WjMzOHlCQWlxQ1hiaWFCTktVdzZhZW0xNlp6bnAyZGFHb3pCM2M2ZEdJOWFOYUF3bERCck5raElJYkNlTXUzU1lEZUFSLVhtRW1TVEtTQk5Kc2dzUUlPMlQ2QjR3bC1CN3NwQWdvemt6VjRHLVVGZjd1RXc?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Now Airmen, Guardians, Civilians Can Access Microsoft 365 on Personal Phones - Air &amp; Space Forces Magazine</a>
+          <div class="article-meta">Air &amp; Space Forces Magazine &bull; Dec 05, 2026</div>
+          <div class="article-summary snippet"><p>Now Airmen, Guardians, Civilians Can Access Microsoft 365 on Personal Phones&amp;nbsp;&amp;nbsp;Air &amp; Space Forces Magazine</p><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQREkzU2w3cThYc3ZGWmZORWhPUUF3eDZvU3NjQXRlb1pMb3ZlQUI4WjMzOHlCQWlxQ1hiaWFCTktVdzZhZW0xNlp6bnAyZGFHb3pCM2M2ZEdJOWFOYUF3bERCck5raElJYkNlTXUzU1lEZUFSLVhtRW1TVEtTQk5Kc2dzUUlPMlQ2QjR3bC1CN3NwQWdvemt6VjRHLVVGZjd1RXc?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('abf72c1965b')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a8d2313a560">
+        <div class="article-body">
+          <a href="https://www.theregister.com/security/2026/12/04/microsoft-365-phishers-make-themselves-at-home-in-hundreds-of-corporate-networks/5314595" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft 365 phishers make themselves at home in hundreds of corporate networks - The Register</a>
+          <div class="article-meta">The Register &bull; Dec 04, 2026</div>
+          <div class="article-summary"><p>AI
+- MPs probe the price of Britain's AI infrastructure ambitions Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities
+- AI-wielding crooks help themselves to DoorDash user data Delivery giant turns the same technology against intruders, but won't say how many people were affected
+- CPU collab releases sovereign server for European AI Systems powered by French CPUs and Dutch AI accelerators
+- Socket polishes RubyGems to make packages nearly flawless Not every flaw can be fixed, and not every fix is free
+- Waymo promises extra Zen ride with AMD tie-up Google-backed robotaxi service to deploy embedded x86 processors in its vehicles
+Infosec
+- Attackers batter open source medical record system a day after bugs disclosed If you use OpenEMR, update to the latest fixed version ASAP
+- Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness Three-month deadline set to raise resilience of web infrastructure
+- AI-wielding crooks help themselves to DoorDash user data Delivery giant turns the same technology against intruders, but won't say how many people were affected
+- Microsoft 365 phishers make themselves at home in hundreds of corporate networks Password resets alone won't evict crooks who've registered their own devices in victims' Entra ID environments
+- Eurocops crack cash-cleaning platform used by Conti, Trickbot, arrest 4 Russia-speaking SEVA service allegedly laundered billions of dollars worth of criminal transactions
+FOSS
+- Good news, everyone! Fortnite on Linux is in beta Commercial reality pushes for signed, sealed kernels and more
+- Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+- Tiny Hat puts old PCs back in the game Lightweight Arch-based distro bundles retro emulators alongside tools for making your own diversions
+- XNU Linux: macOS running under Arm64 Linux Another day, another bot-assisted project breaking boundaries
+- Fancy a taste of Mint 27? It's just gone into testing – and its Wayland session has graduated A seasonal gift for the bold, but we suggest waiting for the release – or a month or two after
+- AI won't kill open source. It'll just work the maintainers into the ground What do we need? Fewer bad bug reports, lots more money, lots more fixes, and lots more help</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a8d2313a560')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a9270813f43">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQYnpxX0RDQzZOX1NwdU44UEI4UzVxTmlhcEV6SHdSN3c4TGJTWVdORTl5dUJKUGtjVHJndFpLR0ZsQjFlRWVFanRRcWhkeVVwczZyRnhlemNwdy1vQnJRUk1JODlnTFNxdDBOT3ppLXdTUmk5NjVoc2JCNzBIaXprdmRoZ0F3SkNyanprM0xXU3E5cTNuVzlqUU01YmVDYkk1Ums5aU53?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">What’s new in Microsoft Security: December 2026 - Microsoft</a>
+          <div class="article-meta">Microsoft &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>What’s new in Microsoft Security: December 2026&amp;nbsp;&amp;nbsp;Microsoft</p><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQYnpxX0RDQzZOX1NwdU44UEI4UzVxTmlhcEV6SHdSN3c4TGJTWVdORTl5dUJKUGtjVHJndFpLR0ZsQjFlRWVFanRRcWhkeVVwczZyRnhlemNwdy1vQnJRUk1JODlnTFNxdDBOT3ppLXdTUmk5NjVoc2JCNzBIaXprdmRoZ0F3SkNyanprM0xXU3E5cTNuVzlqUU01YmVDYkk1Ums5aU53?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a9270813f43')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="afe96172906">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBuX2sxV251enVuRmN2MGFHVHp1c3EwLUVSaU5xMjBRRGxjUGNvTVhBVWs3cmk0MkJKV1gtVTFmMXdVVVJLTTZSUVVzbGNWaWFQQnFoWng3aGlDTnZmbGZXamVEb0IyQXJvQkZSYQ?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Get Microsoft 365 for free right now – 3 easy ways - ZDNET</a>
+          <div class="article-meta">ZDNET &bull; Dec 04, 2026</div>
+          <div class="article-summary snippet"><p>Get Microsoft 365 for free right now – 3 easy ways&amp;nbsp;&amp;nbsp;ZDNET</p><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBuX2sxV251enVuRmN2MGFHVHp1c3EwLUVSaU5xMjBRRGxjUGNvTVhBVWs3cmk0MkJKV1gtVTFmMXdVVVJLTTZSUVVzbGNWaWFQQnFoWng3aGlDTnZmbGZXamVEb0IyQXJvQkZSYQ?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('afe96172906')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="aa374221aaa">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQS1RSUm8tUTlFbFY5X2V2REpZajhFQmRKSzhnU1hIZTE4N0RobV9UNER3TGhNRDE0VkozMV8xVG1BVU0wY3VtaUhILW93Wi1XdDdYWngyYzdKTi02c2pZZU1tZ0ZMYTZxaUJwMHdsc2xwdW1fYkJLNjM4TDQ5NUtGbDR6eWRMOHI1N0JUeXJBZVloZU4tLW5qeU85andKRS1nUC1PMQ?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Airmen, Guardians Get Microsoft 365 on Personal Phones - ExecutiveGov</a>
+          <div class="article-meta">ExecutiveGov &bull; Dec 03, 2026</div>
+          <div class="article-summary snippet"><p>Airmen, Guardians Get Microsoft 365 on Personal Phones&amp;nbsp;&amp;nbsp;ExecutiveGov</p><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQS1RSUm8tUTlFbFY5X2V2REpZajhFQmRKSzhnU1hIZTE4N0RobV9UNER3TGhNRDE0VkozMV8xVG1BVU0wY3VtaUhILW93Wi1XdDdYWngyYzdKTi02c2pZZU1tZ0ZMYTZxaUJwMHdsc2xwdW1fYkJLNjM4TDQ5NUtGbDR6eWRMOHI1N0JUeXJBZVloZU4tLW5qeU85andKRS1nUC1PMQ?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aa374221aaa')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ad378534533">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNd2NvWHVwQVB0VHlDNS12bDRVQjFESHo4aEpCMlRCZGo5VXpLYjljZVNpOUdVRU00a1J3V2NrRnBRWUhaRk9nTEVUa29XVWtBaXE2cEFOdDBKOHVSOFRYUFlfdkctT1NrSEhxZkNTU1ppdFBlV0dMN3c1MmtfNEFYTndZR2ZSblpRZ3ZPc0xjcWt3R2cwUUlMNERILTdERXo4QzY1aUtFNmZjaGJzX3c?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Researchers identify ReLeak zero-click vulnerabilities in Microsoft 365 Copilot - SC Media</a>
+          <div class="article-meta">SC Media &bull; Dec 04, 2026</div>
+          <div class="article-summary snippet"><p>Researchers identify ReLeak zero-click vulnerabilities in Microsoft 365 Copilot&amp;nbsp;&amp;nbsp;SC Media</p><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNd2NvWHVwQVB0VHlDNS12bDRVQjFESHo4aEpCMlRCZGo5VXpLYjljZVNpOUdVRU00a1J3V2NrRnBRWUhaRk9nTEVUa29XVWtBaXE2cEFOdDBKOHVSOFRYUFlfdkctT1NrSEhxZkNTU1ppdFBlV0dMN3c1MmtfNEFYTndZR2ZSblpRZ3ZPc0xjcWt3R2cwUUlMNERILTdERXo4QzY1aUtFNmZjaGJzX3c?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ad378534533')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="iru" class="topic-section">
+      <h2 class="topic-title" style="--c:#7C3AED">Iru MDM (formerly Kandji) </h2>
+      <p class="no-news">No articles found this week.</p>
+    </section>
+    <section id="cato" class="topic-section">
+      <h2 class="topic-title" style="--c:#FF6B35">Cato Networks </h2>
+      <p class="no-news">No articles found this week.</p>
+    </section>
+</main>
+
+<footer>
+  Generated every Sunday &mdash; Topics: Windows &bull; Azure &bull; SharePoint &bull; Intune &bull; Entra ID &bull; Microsoft 365 &bull; Iru MDM (formerly Kandji) &bull; Cato Networks
+</footer>
+
+<script>
+const KEY = 'it-news-hidden-v1';
+function getHidden() {
+  try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); }
+  catch { return new Set(); }
+}
+function saveHidden(s) { localStorage.setItem(KEY, JSON.stringify([...s])); }
+function toggleArticle(id) {
+  const h = getHidden();
+  h.has(id) ? h.delete(id) : h.add(id);
+  saveHidden(h); applyHidden(h);
+}
+function applyHidden(h) {
+  h = h || getHidden();
+  document.querySelectorAll('.article-card[data-id]').forEach(c => {
+    c.classList.toggle('is-hidden', h.has(c.dataset.id));
+  });
+}
+let revealing = false;
+function toggleReveal() {
+  revealing = !revealing;
+  document.body.classList.toggle('reveal-hidden', revealing);
+  document.getElementById('reveal-btn').textContent = revealing ? 'Hide hidden' : 'Show hidden';
+}
+fetch('weeks.json').then(r => r.json()).then(weeks => {
+  const sel = document.getElementById('week-sel');
+  weeks.forEach(w => {
+    const o = document.createElement('option');
+    o.value = w.file; o.textContent = w.label;
+    if (w.current) o.selected = true;
+    sel.appendChild(o);
+  });
+}).catch(() => {});
+applyHidden();
+</script>
+</body>
+</html>
