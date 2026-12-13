@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT News Digest — 2026-W50</title>
+  <style>
+    :root{--bg:#f8fafc;--surface:#fff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;--accent:#2563eb}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    a{color:var(--accent)}
+
+    header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .h-inner{max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .h-brand{font-size:1.1rem;font-weight:800;color:#1d4ed8}
+    .h-meta{font-size:.78rem;color:var(--muted)}
+    .h-controls{display:flex;gap:8px;align-items:center}
+    .btn{padding:5px 12px;border-radius:6px;font-size:.78rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);white-space:nowrap}
+    .btn:hover{background:#f1f5f9}
+    select.week-sel{padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:.78rem;cursor:pointer;color:var(--text)}
+
+    .t-nav{background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+    .t-nav-inner{max-width:1000px;margin:0 auto;padding:8px 20px;display:flex;gap:6px;min-width:max-content}
+    .nav-link{font-size:.72rem;padding:3px 10px;border-radius:20px;border:2px solid var(--c,#2563eb);color:var(--c,#2563eb);text-decoration:none;font-weight:600;white-space:nowrap}
+    .nav-link:hover{background:var(--c,#2563eb);color:#fff}
+
+    main{max-width:1000px;margin:0 auto;padding:24px 20px}
+
+    .week-hero{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+    .hero-title{font-size:1.6rem;font-weight:900;color:#1d4ed8}
+    .hero-sub{font-size:.85rem;color:var(--muted);margin-top:2px}
+    .stat-box{text-align:center;min-width:60px}
+    .stat-num{font-size:2rem;font-weight:900;color:#1d4ed8;line-height:1}
+    .stat-lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+    .topic-section{margin-bottom:40px}
+    .topic-title{font-size:1.2rem;font-weight:800;color:var(--c,#2563eb);border-bottom:3px solid var(--c,#2563eb);padding-bottom:8px;margin-bottom:14px}
+    .count{font-size:.8rem;font-weight:400;color:var(--muted)}
+    .no-news{color:var(--muted);font-style:italic;font-size:.88rem}
+
+    .article-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s}
+    .article-card:hover{border-color:#94a3b8}
+    .article-body{flex:1;min-width:0}
+    .article-title{font-size:.98rem;font-weight:600;text-decoration:none;display:block;margin-bottom:4px;color:var(--accent)}
+    .article-title:hover{text-decoration:underline}
+    .article-meta{font-size:.72rem;color:var(--muted);margin-bottom:8px}
+
+    .article-summary{margin-top:6px;font-size:.875rem;color:#334155;line-height:1.75}
+    .article-summary p{margin-bottom:.6em}
+    .article-summary p:last-child{margin-bottom:0}
+    .gnews-badge{display:inline-block;font-size:.65rem;background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 5px;margin-bottom:6px;vertical-align:middle}
+    .article-summary.snippet{color:var(--muted)}
+    .read-more{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none}
+    .read-more:hover{text-decoration:underline}
+
+    .hide-btn{flex-shrink:0;padding:5px 10px;border-radius:6px;font-size:.72rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);white-space:nowrap;align-self:flex-start}
+    .hide-btn:hover{border-color:#ef4444;color:#ef4444;background:#fef2f2}
+    .lbl-show{display:none}
+
+    .article-card.is-hidden{display:none}
+    body.reveal-hidden .article-card.is-hidden{display:flex;opacity:.45;border-style:dashed}
+    .article-card.is-hidden .lbl-hide{display:none}
+    .article-card.is-hidden .lbl-show{display:inline}
+    body.reveal-hidden .article-card.is-hidden .hide-btn{border-color:#16a34a;color:#16a34a}
+    body.reveal-hidden .article-card.is-hidden .hide-btn:hover{background:#f0fdf4}
+
+    footer{text-align:center;padding:24px 20px;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);margin-top:40px}
+
+    @media(max-width:600px){
+      .h-inner,.main{padding-left:14px;padding-right:14px}
+      .hero-title{font-size:1.3rem}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <div>
+      <div class="h-brand">IT News Digest</div>
+      <div class="h-meta">Week 2026-W50 &bull; Dec 07–13, 2026</div>
+    </div>
+    <div class="h-controls">
+      <button class="btn" id="reveal-btn" onclick="toggleReveal()">Show hidden</button>
+      <select class="week-sel" id="week-sel" onchange="if(this.value) location.href=this.value">
+        <option value="">&#128337; Archive&hellip;</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<nav class="t-nav"><div class="t-nav-inner"><a href="#windows" class="nav-link" style="--c:#0078D4">Microsoft Windows</a><a href="#azure" class="nav-link" style="--c:#00BCF2">Azure</a><a href="#sharepoint" class="nav-link" style="--c:#036C70">SharePoint</a><a href="#intune" class="nav-link" style="--c:#0F6CBD">Intune</a><a href="#entraid" class="nav-link" style="--c:#6B69D6">Entra ID</a><a href="#m365" class="nav-link" style="--c:#D83B01">Microsoft 365</a><a href="#iru" class="nav-link" style="--c:#7C3AED">Iru MDM (formerly Kandji)</a><a href="#cato" class="nav-link" style="--c:#FF6B35">Cato Networks</a></div></nav>
+
+<main>
+  <div class="week-hero">
+    <div>
+      <div class="hero-title">Week 2026-W50</div>
+      <div class="hero-sub">Dec 07–13, 2026</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">43</div>
+      <div class="stat-lbl">Articles</div>
+    </div>
+  </div>
+
+    <section id="windows" class="topic-section">
+      <h2 class="topic-title" style="--c:#0078D4">Microsoft Windows <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="ac249dd84c2">
+        <div class="article-body">
+          <a href="https://blogs.windows.com/windowsexperience/2026/12/11/a-new-collection-of-windows-wallpapers-designed-for-you/" target="_blank" rel="noopener noreferrer" class="article-title">A new collection of Windows wallpapers, designed for you</a>
+          <div class="article-meta">blogs.windows.com &bull; Dec 11, 2026</div>
+          <div class="article-summary"><p>A new collection of Windows wallpapers, designed for you
+Before you open an app or type a word, your PC has already said something. The wallpaper sets the tone. It can make a device feel calm, expansive, and unmistakably yours.
+Since 2021, Windows Bloom has been that first impression for millions of people. A stylized flower, it stands for potential: what people and technology can create together.
+Inviting imagination isn’t new to Windows. Looking back at the wallpapers that came before Bloom, it’s the quiet theme that connects them: the open hills of Bliss on Windows XP, the glowing logo and sweeping light of Windows 7, and light pouring through the Windows logo on Windows 10. Each one invited people to look beyond the screen and imagine what they might create.
+Bloom carried that story into Windows 11, and at launch it had a second practical job. A single wallpaper brought clarity across the ecosystem: if you saw Bloom, you knew the device was running Windows 11.
+Today, we need Bloom to work a little harder: to show that no two PCs are quite the same. Windows has never belonged to one kind of device, or one kind of person. Some PCs are built for lighter tasks, others for demanding work. It’s for people who play, people who make, and people whose days move between both.
+That breadth is the reason for this new collection of wallpapers. We wanted every kind of Windows PC to have its own take on a shared identity.
+The question wasn’t how to replace Bloom. It was how much possibility we could find inside it. This wasn’t a new version of Windows, so it didn’t call for a new idea. It called for an evolution. We made Bloom feel fresh the same way Windows is evolving: by simplifying. Less friction, more focus, more intention.
+One starting point, many expressions
+Choice is one of the defining qualities of Windows. You can choose a device around the way you work, the things you love, or the places your day takes you. The visual world of Windows should reflect that same freedom.
+We started by zooming into Bloom. We quickly realized you didn’t need to see the whole Bloom to evoke it.
+Those folds and curves became a common design language. We could simplify them, expand them into landscapes, or give them a quieter architectural presence. Each direction would feel connected to Windows without asking every device to look the same.
+Three collections emerged: Dreamscape, an expansive expression for consumer PCs; Horizons, a composed interpretation for commercial experiences; and a Surface collection shaped by the relationship between hardware and screen.
+Each begins with Bloom. Each gives it a different life.
+Dreamscape: room for individual ambition
+There is a particular feeling in looking toward an open sky. Your attention shifts from what is directly in front of you to what might be possible.
+That feeling became the starting point for Dreamscape.
+Since Windows XP, Bliss has shown that a screen can open onto somewhere you’d like to be.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ac249dd84c2')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a096d11cae6">
+        <div class="article-body">
+          <a href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/" target="_blank" rel="noopener noreferrer" class="article-title">Making the web a better place to discover and install apps</a>
+          <div class="article-meta">blogs.windows.com &bull; Dec 10, 2026</div>
+          <div class="article-summary"><p>Making the web a better place to discover and install apps
+The web is a great platform for building, discovering, and using applications. That’s why we’ve been working with the Chromium open-source community to make web app installation simpler and more flexible.
+We’re excited to announce a new feature, available in Microsoft Edge and other Chromium-based browsers today, making it easier for you all to install the web apps you love and giving web developers new ways to reach users: the Web Install API.
+The web is already full of great apps
+Chances are that you already use a lot of different apps in your browser for work, creativity, communication, or entertainment all the time. You might not realize that some of them can also be installed on your device to use them like any other standalone application.
+Today, however, installing a web app isn’t always obvious. Maybe there’s an installation icon in the browser, or maybe the website offers instructions. Often, however, you might not realize that installing the app is even possible at all. Developers have also had limited control over when and how installation of their own app is offered to you.
+Installing web apps should be simple
+With the Web Install API, the web apps you already use in Microsoft Edge can now present an installation button directly in their own user interfaces, when and where they see fit. When you click that button, the browser takes over, offering a familiar and trusted installation experience:
+Try it yourself: PWAmp, our demo music player, has an install button built right into its interface.
+The new installation button makes installing web apps more discoverable and more intuitive.
+This doesn’t mean any website can silently install apps on your machine. Microsoft Edge remains in control of the installation flow, and your intent as a user remains central to the experience.
+Bringing app store experiences to the open web
+The Web Install API isn’t limited to web apps installing themselves. It can also be used by store websites to trigger the installation of other web apps.
+In fact, the ability to trigger the installation flow from another site is a key part of the Web Install API, and it gives you a way to both discover and install web apps at the same time. You find a great web app through a curated catalog or a recommendation, and you can then install that web app on your device, right from where you are:
+Try it yourself: browse the Contoso App store demo and install any of the apps in its catalog, without leaving the page.
+When a web app is installed through the Web Install API, it gets its own icon in the Start menu and taskbar and its own separate window, so it looks and feels like a separate app on your device. However, Microsoft Edge still runs this app behind the scenes, providing you with the privacy and security benefits that underpin the web platform, and respecting any policies your organization has in place.
+Guidance for web developers
+If you’re a web developer and are excited to start using the Web Install API on your own website, there are two options available to you:
+- The HTML &lt;install&gt; element, a browser-provided install button you can just drop in.
+- The navigator.install() browser API, giving you more control over the installation experience.
+The HTML &lt;install&gt; element gives you a simple declarative way to get started while providing users with a browser-managed button they can quickly recognize. To install your own app, just drop the element in your HTML page:
+&lt;install&gt;&lt;/install&gt;
+And to install a cross-origin app, just point to its manifest.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a096d11cae6')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a61107c2516">
+        <div class="article-body">
+          <a href="https://blogs.windows.com/windowsexperience/2026/12/09/windows-pc-gaming-in-2026-more-playing-less-waiting/" target="_blank" rel="noopener noreferrer" class="article-title">Windows PC gaming in 2026: More playing, less waiting</a>
+          <div class="article-meta">blogs.windows.com &bull; Dec 09, 2026</div>
+          <div class="article-summary"><p>Windows PC gaming in 2026: More playing, less waiting
+From LAN parties in a friend’s basement to handheld sessions on the go, Windows has been home to PC gaming for more than 30 years. Some players hand-pick every part in their rig. Others play on the same device they use for school or work. Regardless of how you game, Windows is built for everyone: an open and flexible platform where players choose how they play and developers choose how they build.
+In 2026, we committed to improving the performance, reliability and craft of Windows. That same approach shapes how we think about the full gaming experience, which starts before you launch your game. It’s about helping players get more from the PC in front of them, while also giving developers the tools and technologies they need to build and deliver great experiences.
+This year, that meant making games launch faster, look sharper, and run smoother on a broader range of Windows PCs. Across Windows, XBOX, and our partner ecosystem, we’ve made meaningful improvements to the end-to-end gaming experience:
+- Making it easier to play: XBOX mode expanded to more Windows PCs and updates to the XBOX PC app made it faster and easier to find and start games.
+- Getting more from your PC: Performance improvements, Auto Super Resolution (Auto SR) and Advanced Shader Delivery (ASD) helped games run smoother, look sharper and launch faster.
+- Giving developers better tools: Advances across DirectX including PIX tooling, crash debugging, raytracing, and neural rendering gave developers more ways to build.
+Here’s a closer look at what we delivered this year and where we’re headed next.
+Getting into your games faster
+XBOX mode started on handhelds. This year, it came to Windows laptops, desktops, and tablets in select markets, bringing a full-screen, controller-optimized experience to more PCs. Your games are easier to find and launch, and the flexibility of Windows is still right there when you need it.
+We’ve kept refining XBOX mode since launch. A refreshed Gaming Task View, where you switch between games and apps, now puts power options and the desktop button with a long press of the XBOX button on controller or a simple Win + Tab. A Quick Settings menu gives you key system controls without leaving XBOX mode. And a gamepad cursor option lets you manage more of your session right from your controller.
+One of our hottest improvements this year was the release of Advanced Shader Delivery (ASD), which dramatically speeds up first launch times for games. Shaders are small programs that run on your GPU to render your games, and they compile on first launch for your specific hardware, which leads to a delay in starting gameplay. Advanced Shader Delivery does that work ahead of time and delivers the compiled shaders with your game at download time, so you can start playing sooner. First available on ROG XBOX Ally handhelds, ASD has since expanded to Windows PCs with AMD, Intel, NVIDIA, and Qualcomm Technologies, Inc. graphics solutions. With ASD, games like Gears of War: E-Day and Forza Horizon 6 load up to 10x faster on first launchi. ASD also reduces stutter and helps extend battery life. And it’s coming to more of your library; ASD will soon expand beyond the Microsoft Store and XBOX PC app to the Epic Games Store and Steam.
+Getting to your XBOX game library got quicker as well. In November, XBOX rolled out an updated XBOX PC app to XBOX Insiders that launches up to 60% faster and makes it easier to find games, connect with friends, and play.
+Sharper, smoother games on more PCs
+Our ROG XBOX Ally gaming handhelds continue to get better since launch. We are partnering with ROG and AMD to tune and optimize the stack across Windows, drivers and firmware. This has boosted game performance by approximately 9% on average in our internal testingii.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a61107c2516')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ad695cf140a">
+        <div class="article-body">
+          <a href="https://petri.com/windows-printing-bug-in-november-security-updates-fixed/" target="_blank" rel="noopener noreferrer" class="article-title">Windows Printing Bug in November Security Updates Fixed</a>
+          <div class="article-meta">petri.com &bull; Dec 10, 2026</div>
+          <div class="article-summary"><p>After a Windows security update, some documents looked fine on screen but failed when users tried to print them.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ad695cf140a')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a37e725ab89">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-december-2026-patch-tuesday-updates/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft’s December 2026 Patch Tuesday Addresses Two Actively Exploited Vulnerabilities</a>
+          <div class="article-meta">petri.com &bull; Dec 09, 2026</div>
+          <div class="article-summary"><p>Microsoft’s December 2026 Patch Tuesday Addresses Two Actively Exploited Vulnerabilities
+Unpatched systems could remain vulnerable to active attacks, while new Windows changes may disrupt device compliance checks and administrative workflows.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a37e725ab89')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a15ba4933cd">
+        <div class="article-body">
+          <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft confirms Windows Hello issues after December updates</a>
+          <div class="article-meta">bleepingcomputer.com &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update. [...]</p><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a15ba4933cd')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a7ac4864abb">
+        <div class="article-body">
+          <a href="https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory - The Hacker News</a>
+          <div class="article-meta">The Hacker News &bull; Dec 12, 2026</div>
+          <div class="article-summary"><p>Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday.
+Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file.
+The company's threat intelligence team tracks the operators as Storm-2453, a cluster it &quot;assesses with moderate confidence is a sub-cluster of Secret Blizzard,&quot; its name for the group other researchers call Turla.
+The operators can send a block of code to run once, or have the backdoor compile it into a module that stays in memory for reuse. Other commands change a module's polling interval, add or remove command-server settings, stop execution, or remove the implant and its traces from the machine.
+Storm-2453 mainly targets networks in Asia and the Middle East, and both it and a second Secret Blizzard sub-cluster actively target networks in Ukraine, where much of the group's current activity is concentrated, according to the company.
+The analysis does not say when the backdoor was first observed, how it reaches a machine, or how many organizations were affected.
+The company's technical analysis focuses on a single sample: a 64-bit .NET executable. The team says the backdoor stands out from other .NET malware for the effort put into protecting its communication channel and for that choice between running code once and keeping it as a module.
+When it runs, the backdoor reads an XML configuration from a set file path or uses an encrypted copy built into the program. The team had seen only the built-in copy in use when it wrote the analysis, and it assesses that an operator could load the file later in an attack or during initial access.
+A configuration can hold several command servers. Each outgoing message is encrypted with a fresh 32-byte AES key, wrapped with an RSA public key from the configuration, and the hash of the encrypted message is signed so the server can verify it came from the implant. The result then passes through a second, configurable obfuscation layer, an XOR scheme in the samples analyzed, and goes to the server in a POST request.
+Secret Blizzard is the group whose Snake malware operations the U.S. Cybersecurity and Infrastructure Security Agency attributed to a unit within Russia's FSB's Center 16 on May 9, 2023, at the time of the Snake disruption.
+Microsoft says its main targets are foreign ministries, embassies, government offices, defense departments and defense companies, and that it collects documents, PDFs and email.
+The Storm label is the company's temporary name for a cluster of activity it has not yet tied with high confidence to a known actor. The second sub-cluster is what the company calls its Kazuar sub-cluster.
+Kazuar is the backdoor that the company detailed in its Kazuar analysis on May 14 as the basis for rebuilding into a modular botnet, and the sub-cluster mainly targets networks in Europe, Asia and South America.
+The same report covers two tools already in public view. FrostyStash, used by the Kazuar sub-cluster, is the framework Google Threat Intelligence Group calls STOCKSTAY, Microsoft says. Google made it public on June 25 in an earlier disclosure.
+FrostyStash splits its work across three programs: a network component that maintains a WebSocket connection to the command server, a system component that runs tasks such as file collection, screenshot capture, and command execution, and a bridge that passes work between them via a local SQLite database. Google's researchers traced suspected development of STOCKSTAY back to December 2022.
+FrostyMorph, the obfuscation library that protects both FrostyStash and Kazuar, is what the same researchers call K1MORPHER.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a7ac4864abb')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a9139b02d0c">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9JVUVTVy1TNmRTb0Z4ZG95NGFtcVJuMU5idG85SFo2WTlESTlBVFZIemhsZ3VnNEFlTzc2ZUtHUnhNVGRJQklpckFSb05RUkFVWGhGTWxtVUtRZVQ4ZU5Fc2hKc3FqU3c4emN3UXNnLUg1cE96cjloUU1EbnE?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">This is Microsoft’s new Windows 11 wallpaper - The Verge</a>
+          <div class="article-meta">The Verge &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>This is Microsoft’s new Windows 11 wallpaper&amp;nbsp;&amp;nbsp;The Verge</p><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9JVUVTVy1TNmRTb0Z4ZG95NGFtcVJuMU5idG85SFo2WTlESTlBVFZIemhsZ3VnNEFlTzc2ZUtHUnhNVGRJQklpckFSb05RUkFVWGhGTWxtVUtRZVQ4ZU5Fc2hKc3FqU3c4emN3UXNnLUg1cE96cjloUU1EbnE?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a9139b02d0c')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="azure" class="topic-section">
+      <h2 class="topic-title" style="--c:#00BCF2">Azure <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="a5dfd62f380">
+        <div class="article-body">
+          <a href="https://petri.com/eu-microsoft-azure-aws-cloud-rules/" target="_blank" rel="noopener noreferrer" class="article-title">EU Designates Microsoft Azure and AWS as Gatekeepers Under Digital Markets Act</a>
+          <div class="article-meta">petri.com &bull; Dec 09, 2026</div>
+          <div class="article-summary"><p>EU Designates Microsoft Azure and AWS as Gatekeepers Under Digital Markets Act
+Enterprises could gain greater flexibility in choosing cloud providers, but technical dependencies and migration costs may continue to limit their ability to switch platforms.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a5dfd62f380')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a37e725ab89">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-december-2026-patch-tuesday-updates/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft’s December 2026 Patch Tuesday Addresses Two Actively Exploited Vulnerabilities</a>
+          <div class="article-meta">petri.com &bull; Dec 09, 2026</div>
+          <div class="article-summary"><p>Microsoft’s December 2026 Patch Tuesday Addresses Two Actively Exploited Vulnerabilities
+Unpatched systems could remain vulnerable to active attacks, while new Windows changes may disrupt device compliance checks and administrative workflows.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a37e725ab89')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a916a7d7547">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOOXlJSlFqTXRoVzU1eWdFb1lBdWZjdlRJejBZNGd1TG1WMlp5dEtPdDJoUk42eW1lUlBLWFhWbUpvZWZaNEN2bWFmTzRFTk5JOGtNRWxLNk1lamVnRVl6eHRremRfOW9nbm5oVVU0MTBzdzFPMm1JTHJaUWFUbkFQVHpsMFBWUkdYRTZrUDQxVkZTR0t0R1B4Ng?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft (MSFT) Azure Was Named An EU Gatekeeper Under The DMA - Yahoo Finance</a>
+          <div class="article-meta">Yahoo Finance &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft (MSFT) Azure Was Named An EU Gatekeeper Under The DMA&amp;nbsp;&amp;nbsp;Yahoo Finance</p><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOOXlJSlFqTXRoVzU1eWdFb1lBdWZjdlRJejBZNGd1TG1WMlp5dEtPdDJoUk42eW1lUlBLWFhWbUpvZWZaNEN2bWFmTzRFTk5JOGtNRWxLNk1lamVnRVl6eHRremRfOW9nbm5oVVU0MTBzdzFPMm1JTHJaUWFUbkFQVHpsMFBWUkdYRTZrUDQxVkZTR0t0R1B4Ng?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a916a7d7547')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ac01e0ccaf4">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSGRsQm1yTUVCOHFDWV9KcDJxUklPWWxmU3BERU9QV3BkWkxCcGZOVHlQWm5GNEY2QXNtd0xXYnVFaTVLOURTUzVSSDN0S0hLYlB1UzY5M3pJZEN2Ung5QXhwMW5vc1BYNGs4d0V2TjNTVHFhcnZEdkhfRmZ3M0xqYzJZRmNrSWxHdFVmNjBBRGtTbUVPTWxLT1dCUkZ5TUFtQ0NJRTExeFFHa1VOekdrMUhhdXdOdmVfSzlqekxYT2hXeXp1dC04dGg4Mks4Ui1lZHJoZXFtTQ?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act - Digital Markets Act</a>
+          <div class="article-meta">Digital Markets Act &bull; Dec 08, 2026</div>
+          <div class="article-summary snippet"><p>Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act&amp;nbsp;&amp;nbsp;Digital Markets Act</p><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSGRsQm1yTUVCOHFDWV9KcDJxUklPWWxmU3BERU9QV3BkWkxCcGZOVHlQWm5GNEY2QXNtd0xXYnVFaTVLOURTUzVSSDN0S0hLYlB1UzY5M3pJZEN2Ung5QXhwMW5vc1BYNGs4d0V2TjNTVHFhcnZEdkhfRmZ3M0xqYzJZRmNrSWxHdFVmNjBBRGtTbUVPTWxLT1dCUkZ5TUFtQ0NJRTExeFFHa1VOekdrMUhhdXdOdmVfSzlqekxYT2hXeXp1dC04dGg4Mks4Ui1lZHJoZXFtTQ?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ac01e0ccaf4')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="aa2cd141f22">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOaHhGRGwxNjlxVjFUUnM2bllFbG83ZG95dklycGlCc3ZnbGtGajRwTHpjYlZ6ZUwtM2pJcFo3WDlxOEh6QThpUXFLVmdZMzZTcENPMHpuck5wQWNFcmtzcFlSdkVqbDVTckJFNGZqMUEwWnU5aVNndVVlUnBoOWRlNENkWmN2SW8xcEM0cTdXbHdLeE5QNEZ0VFdRVDJYalFGeHljNmp4cVVDc0dLd2JKX2VrM1NTV2hpb2wyXzhfd1l2enJNazNRTVpPeHhLSVdD?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications - Microsoft Azure</a>
+          <div class="article-meta">Microsoft Azure &bull; Dec 09, 2026</div>
+          <div class="article-summary snippet"><p>Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications&amp;nbsp;&amp;nbsp;Microsoft Azure</p><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOaHhGRGwxNjlxVjFUUnM2bllFbG83ZG95dklycGlCc3ZnbGtGajRwTHpjYlZ6ZUwtM2pJcFo3WDlxOEh6QThpUXFLVmdZMzZTcENPMHpuck5wQWNFcmtzcFlSdkVqbDVTckJFNGZqMUEwWnU5aVNndVVlUnBoOWRlNENkWmN2SW8xcEM0cTdXbHdLeE5QNEZ0VFdRVDJYalFGeHljNmp4cVVDc0dLd2JKX2VrM1NTV2hpb2wyXzhfd1l2enJNazNRTVpPeHhLSVdD?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aa2cd141f22')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ab11448edfa">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQSkRkbEtkcXF5aV9adGFkemlXNGFrYlVTV0xVV0JMbEw1Q2hLZ0xaUGg2QUdIemcwODNGRFEzQU9Wb3dyLURwVFc0SFJDTVVQcVQxY25SYnBReTJUVE5DTjdnbG5pNTVKb0hUSnA4WldHYnpNemhGXzlic2E3VmU0XzNVNkxuRlZ5VFl1WHlodmkxNXlVaWdJTA?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">EU makes leaving AWS and Azure cheaper, but not easier - TechTarget</a>
+          <div class="article-meta">TechTarget &bull; Dec 10, 2026</div>
+          <div class="article-summary snippet"><p>EU makes leaving AWS and Azure cheaper, but not easier&amp;nbsp;&amp;nbsp;TechTarget</p><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQSkRkbEtkcXF5aV9adGFkemlXNGFrYlVTV0xVV0JMbEw1Q2hLZ0xaUGg2QUdIemcwODNGRFEzQU9Wb3dyLURwVFc0SFJDTVVQcVQxY25SYnBReTJUVE5DTjdnbG5pNTVKb0hUSnA4WldHYnpNemhGXzlic2E3VmU0XzNVNkxuRlZ5VFl1WHlodmkxNXlVaWdJTA?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab11448edfa')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ac108905452">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE8zd0FrS2NiZ3V2ekNManhkOVFhTjBYN0kzeC1pY3JWZzV0YjVxZ0JRbUFCN29CU0tySEl4VVJmNDV0dTA4dzV5eklsLW96RDQxMS1ObnRETGg3aHZMUGNyLVVGMA?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">EU Targets Microsoft Azure and AWS With New Cloud Rules - Petri IT Knowledgebase</a>
+          <div class="article-meta">Petri IT Knowledgebase &bull; Dec 09, 2026</div>
+          <div class="article-summary snippet"><p>EU Targets Microsoft Azure and AWS With New Cloud Rules&amp;nbsp;&amp;nbsp;Petri IT Knowledgebase</p><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE8zd0FrS2NiZ3V2ekNManhkOVFhTjBYN0kzeC1pY3JWZzV0YjVxZ0JRbUFCN29CU0tySEl4VVJmNDV0dTA4dzV5eklsLW96RDQxMS1ObnRETGg3aHZMUGNyLVVGMA?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ac108905452')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a43767331d6">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNTGFyUE1LZktHVVZGVi1pbklYcG1SVEt6QnRpOEVGelBLaDlLdXh0RWV6ektyQXV1Q201MTBHcmI1T3VqVFpiaDV5dVd6dDJfa0lRUURDQ0hjQTFZUVkxeUE4V2VHbHFFMERZMlNzVDZfRVdjc0FEdXU2MGJweWpvRTZxVm4?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Amazon, Microsoft ordered to comply with EU’s Big Tech gatekeeper rules - CNBC</a>
+          <div class="article-meta">CNBC &bull; Dec 08, 2026</div>
+          <div class="article-summary snippet"><p>Amazon, Microsoft ordered to comply with EU’s Big Tech gatekeeper rules&amp;nbsp;&amp;nbsp;CNBC</p><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNTGFyUE1LZktHVVZGVi1pbklYcG1SVEt6QnRpOEVGelBLaDlLdXh0RWV6ektyQXV1Q201MTBHcmI1T3VqVFpiaDV5dVd6dDJfa0lRUURDQ0hjQTFZUVkxeUE4V2VHbHFFMERZMlNzVDZfRVdjc0FEdXU2MGJweWpvRTZxVm4?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a43767331d6')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="sharepoint" class="topic-section">
+      <h2 class="topic-title" style="--c:#036C70">SharePoint <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="a1a08c96ab8">
+        <div class="article-body">
+          <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" target="_blank" rel="noopener noreferrer" class="article-title">SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit</a>
+          <div class="article-meta">thehackernews.com &bull; Dec 11, 2026</div>
+          <div class="article-summary"><p>A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft.
+That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting telecommunications, aerospace, and other organizations in North America and Europe. The activity shares overlaps with a threat actor that Microsoft tracks as Storm-2562.
+&quot;In addition to exploiting a zero-day vulnerability, Plume Castle's campaigns are highly persistent; standard patching or rebooting alone will not evict the threat actor once access is established,&quot; the tech giant's threat intelligence and incident response teams said in a report shared with The Hacker News.
+&quot;The stealthy tradecraft, long-term access, and theft of data including intellectual property from select targets suggest that the threat group's primary motivation is intelligence gathering, rather than financially motivated cybercrime.&quot;
+Attacks mounted by Plume Castle have leveraged a combination of zero-day and N-day perimeter exploitation to deliver a firmware-upgrade-resistant bootkit dubbed FLASHHILL. This includes the abuse of external SharePoint servers using CVE-2026-56164 (CVSS score: 5.3), as well as the compromise of perimeter Citrix NetScaler gateways connected to backend Citrix StoreFront IIS servers to move into internal Windows domains.
+Aiding in these efforts are a number of novel malware families -
+- FLASHHILL, a C-based bootkit targeting NetScaler appliances that intercepts the FreeBSD kernel boot sequence to patch in-memory configurations, deploy root shells and PHP web shells, and load an embedded payload known as SMOKEHILL.
+- SMOKEHILL, a C-based trojanized 64-bit FreeBSD tar utility that retains standard archiving capabilities while keeping track of firmware upgrade processes to back up and restore FLASHHILL during NetScaler upgrades to maintain persistence.
+- WINDHILL, a C-based Apache HTTP Server backdoor module that provides arbitrary command execution, file system manipulation, and network proxying capabilities, while suppressing access logs.
+- PEATWIRE and FLOATWIRE, two ASP.NET key stealers that allow the threat actor to forge VIEWSTATE payloads and re-inject COLDSTART in memory.
+- PHASEWIRE, a C#-based web shell that executes payloads via BinaryFormatter deserialization.
+- COLDSTART, a full-featured, C# .NET post-exploitation framework that comprises nine core modules and 30 plugins.
+&quot;Both pathways converged on ASP.NET cryptographic key theft, fileless WinRM lateral movement using .NET deserialization gadgets, and in-memory execution of the COLDSTART framework,&quot; Google said. &quot;Built on a purely in-memory architecture for Microsoft IIS environments, it combines anti-forensic capabilities with modules that reassemble payloads and signal execution via encrypted HTTP request cookies.&quot;
+Interestingly, Plume Castle is believed to have exploited a suspected vulnerability affecting Microsoft SharePoint servers to execute code directly inside the web server's live memory without leaving any files on disk, and ultimately load COLDSTART in early 2026.
+But after Microsoft introduced stricter C# type-allowlisting controls in SharePoint in May 2026 to mitigate in-memory deserialization and VIEWSTATE exploitation, the threat actors returned, this time exploiting CVE-2026-56164 to re-establish COLDSTART in memory. The vulnerability was patched by Microsoft as part of its Patch Tuesday updates in July.
+Exactly how the NetScaler appliances are compromised remains unclear, and Google told The Hacker News that it cannot confirm a specific vulnerability that was used as the initial entry vector. In response to the discovery, Citrix has updated its Indicators of Compromise (IoC) scanner to detect the FLASHHILL exploit.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a1a08c96ab8')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a97bfc3d86f">
+        <div class="article-body">
+          <a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them</a>
+          <div class="article-meta">thehackernews.com &bull; Dec 09, 2026</div>
+          <div class="article-summary"><p>Microsoft closed out 2026 with fixes for a record 1,329 security flaws in its products, including two vulnerabilities that have been flagged as publicly known at the time of the release.
+Of these vulnerabilities, 811 security flaws have been addressed in Windows, 220 in Office, 104 in SQL Server, 78 in Developer Tools, and 43 in SharePoint Server. In addition, the updates also address 197 non-Microsoft vulnerabilities, bringing the total number of flaws to 1,526.
+More than 560 vulnerabilities are privilege escalation flaws, followed by 390 remote code execution flaws and 220 information disclosure flaws. Two of the flaws, details of which are already public, have come under active exploitation -
+- CVE-2026-139934 (CVSS score: 9.8) - An incorrect authorization vulnerability in Azure API Management that allows an unauthorized attacker to elevate privileges over a network.
+- CVE-2026-145693 (CVSS score: 9.3) - An improper neutralization of input during web page generation (i.e., cross-site scripting) in Microsoft Exchange Server that allows an unauthorized attacker to perform spoofing over a network.
+Both vulnerabilities have been added to the U.S. Cybersecurity and Infrastructure Security Agency's (CISA) Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the necessary mitigations by December 7 and 10, respectively.
+Two other security flaws that have been identified as publicly disclosed are listed below -
+- CVE-2026-135312 (CVSS score: 6.8) - An authentication bypass using an alternate path or channel in Windows Narrator that allows an unauthorized attacker to elevate privileges with a physical attack.
+- CVE-2026-20961 (CVSS score: 7.2) - An incorrect authorization in Microsoft Entra Connect Sync that allows an authorized attacker to elevate privileges over a network.
+Per Microsoft, an unauthenticated attacker with physical access to an affected device could use Windows Narrator from the lock screen to bypass sign-in restrictions and run code in the context of the account used by the Windows sign-in experience. That said, the device must offer a Microsoft-account sign-in option.
+&quot;In practice, it's likely that the Narrator component is simply an accessibility component which can be abused to circumvent an on-screen security control, so we must concede that there's no magic word which can unlock the PC,&quot; Adam Barnett, lead software engineer at Rapid7, said.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a97bfc3d86f')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a907727046e">
+        <div class="article-body">
+          <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" target="_blank" rel="noopener noreferrer" class="article-title">SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit - The Hacker News</a>
+          <div class="article-meta">The Hacker News &bull; Dec 11, 2026</div>
+          <div class="article-summary"><p>A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft.
+That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting telecommunications, aerospace, and other organizations in North America and Europe. The activity shares overlaps with a threat actor that Microsoft tracks as Storm-2562.
+&quot;In addition to exploiting a zero-day vulnerability, Plume Castle's campaigns are highly persistent; standard patching or rebooting alone will not evict the threat actor once access is established,&quot; the tech giant's threat intelligence and incident response teams said in a report shared with The Hacker News.
+&quot;The stealthy tradecraft, long-term access, and theft of data including intellectual property from select targets suggest that the threat group's primary motivation is intelligence gathering, rather than financially motivated cybercrime.&quot;
+Attacks mounted by Plume Castle have leveraged a combination of zero-day and N-day perimeter exploitation to deliver a firmware-upgrade-resistant bootkit dubbed FLASHHILL. This includes the abuse of external SharePoint servers using CVE-2026-56164 (CVSS score: 5.3), as well as the compromise of perimeter Citrix NetScaler gateways connected to backend Citrix StoreFront IIS servers to move into internal Windows domains.
+Aiding in these efforts are a number of novel malware families -
+- FLASHHILL, a C-based bootkit targeting NetScaler appliances that intercepts the FreeBSD kernel boot sequence to patch in-memory configurations, deploy root shells and PHP web shells, and load an embedded payload known as SMOKEHILL.
+- SMOKEHILL, a C-based trojanized 64-bit FreeBSD tar utility that retains standard archiving capabilities while keeping track of firmware upgrade processes to back up and restore FLASHHILL during NetScaler upgrades to maintain persistence.
+- WINDHILL, a C-based Apache HTTP Server backdoor module that provides arbitrary command execution, file system manipulation, and network proxying capabilities, while suppressing access logs.
+- PEATWIRE and FLOATWIRE, two ASP.NET key stealers that allow the threat actor to forge VIEWSTATE payloads and re-inject COLDSTART in memory.
+- PHASEWIRE, a C#-based web shell that executes payloads via BinaryFormatter deserialization.
+- COLDSTART, a full-featured, C# .NET post-exploitation framework that comprises nine core modules and 30 plugins.
+&quot;Both pathways converged on ASP.NET cryptographic key theft, fileless WinRM lateral movement using .NET deserialization gadgets, and in-memory execution of the COLDSTART framework,&quot; Google said. &quot;Built on a purely in-memory architecture for Microsoft IIS environments, it combines anti-forensic capabilities with modules that reassemble payloads and signal execution via encrypted HTTP request cookies.&quot;
+Interestingly, Plume Castle is believed to have exploited a suspected vulnerability affecting Microsoft SharePoint servers to execute code directly inside the web server's live memory without leaving any files on disk, and ultimately load COLDSTART in early 2026.
+But after Microsoft introduced stricter C# type-allowlisting controls in SharePoint in May 2026 to mitigate in-memory deserialization and VIEWSTATE exploitation, the threat actors returned, this time exploiting CVE-2026-56164 to re-establish COLDSTART in memory. The vulnerability was patched by Microsoft as part of its Patch Tuesday updates in July.
+Exactly how the NetScaler appliances are compromised remains unclear, and Google told The Hacker News that it cannot confirm a specific vulnerability that was used as the initial entry vector. In response to the discovery, Citrix has updated its Indicators of Compromise (IoC) scanner to detect the FLASHHILL exploit.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a907727046e')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a71dfd848d0">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOSmhoQWRGblpVcV95Mi1VeFREME5LbXpNOG1USE9lNVplTVZ5NWdseEJSQXVyQ29wTzF0SmRYazdVRlM5MWFVcU5hVk81RDVQczQ2b3RuWC0wZEMxVzRFWHdEWjBXSGZUc3hfbkx2anpKSUgtNUZVMlVnUGtmMzJoTw?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">China-Linked Hackers Exploit Microsoft SharePoint Bug Two Months Before Patch - Infosecurity Magazine</a>
+          <div class="article-meta">Infosecurity Magazine &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>China-Linked Hackers Exploit Microsoft SharePoint Bug Two Months Before Patch&amp;nbsp;&amp;nbsp;Infosecurity Magazine</p><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOSmhoQWRGblpVcV95Mi1VeFREME5LbXpNOG1USE9lNVplTVZ5NWdseEJSQXVyQ29wTzF0SmRYazdVRlM5MWFVcU5hVk81RDVQczQ2b3RuWC0wZEMxVzRFWHdEWjBXSGZUc3hfbkx2anpKSUgtNUZVMlVnUGtmMzJoTw?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a71dfd848d0')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="afde67f9c58">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQMmJnUUIwSWd6Um5yMEt2aWVZTU5WeEUwWE53WVdpRmphbXJoV3lnUDNZaWtSdG9VblY4VTB1UHpMNmZTSy1vSUU1cXlOSHlXUjctdElLY3F5RFYzWU9JamNlLVpEUlNnZkYzSDlwdW9SOFhxNHEwdjZ6Ym9RY01XTXozc0VtVE5lLXpRS1dFcTlUMFpXM0ZLTGJnN1o?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft fixes NemesIIS, a one-request RCE hitting IIS, SharePoint and Exchange (CVE-2026-142748) - Help Net Security</a>
+          <div class="article-meta">Help Net Security &bull; Dec 09, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft fixes NemesIIS, a one-request RCE hitting IIS, SharePoint and Exchange (CVE-2026-142748)&amp;nbsp;&amp;nbsp;Help Net Security</p><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQMmJnUUIwSWd6Um5yMEt2aWVZTU5WeEUwWE53WVdpRmphbXJoV3lnUDNZaWtSdG9VblY4VTB1UHpMNmZTSy1vSUU1cXlOSHlXUjctdElLY3F5RFYzWU9JamNlLVpEUlNnZkYzSDlwdW9SOFhxNHEwdjZ6Ym9RY01XTXozc0VtVE5lLXpRS1dFcTlUMFpXM0ZLTGJnN1o?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('afde67f9c58')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="aa37d2520a7">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMijwJBVV95cUxQbEJOY0lwOFNSTWV0ZnZZeUw4b0ZaZ1pBYVh2WndiSTNiQndtV01TdmZJVXNaOUVIYkxmc2tMZUFNbHRmRUVDV25UdERodnVTYnh0TDNieGF0NVJaOHZDa2lvb0xhY1hHYjFoVThKY1BjbjNRY2d4c0plZmZvTTh5SzBXVlM2X2tRY3dFT3pvYVJFeUZpNEFfbmk0Mjl3RFFSVkM3WFUtY0RZT0RjSktGOUlFQXVya3N0LXRWS3lqTk9wME4zc0tRVklGcHNRMldvLUVrVEJPQzJLSElydDVzZ3o4ZmZzenpaNzE0dWk3QmlsS0w5bzFnQ3o3SV9naVRCbmtQaTVsUzQwOTR0a2c4?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework - Google Cloud</a>
+          <div class="article-meta">Google Cloud &bull; Dec 10, 2026</div>
+          <div class="article-summary snippet"><p>From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework&amp;nbsp;&amp;nbsp;Google Cloud</p><a href="https://news.google.com/rss/articles/CBMijwJBVV95cUxQbEJOY0lwOFNSTWV0ZnZZeUw4b0ZaZ1pBYVh2WndiSTNiQndtV01TdmZJVXNaOUVIYkxmc2tMZUFNbHRmRUVDV25UdERodnVTYnh0TDNieGF0NVJaOHZDa2lvb0xhY1hHYjFoVThKY1BjbjNRY2d4c0plZmZvTTh5SzBXVlM2X2tRY3dFT3pvYVJFeUZpNEFfbmk0Mjl3RFFSVkM3WFUtY0RZT0RjSktGOUlFQXVya3N0LXRWS3lqTk9wME4zc0tRVklGcHNRMldvLUVrVEJPQzJLSElydDVzZ3o4ZmZzenpaNzE0dWk3QmlsS0w5bzFnQ3o3SV9naVRCbmtQaTVsUzQwOTR0a2c4?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aa37d2520a7')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a44d66845c8">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWk5TamZ4a2hURTNZTk84cEZkUHY4dTNvaTRYMFJackhEbi12amtTQUlFTEZSVWpablJfQ1IwbmNDa2hzckZYM3dFUzRyWjFQeFREVkhjdGxQZm95Q19PbTBBODZhdjR1X1o5SVpES1hNWXdDZUJxYTR2RXNGd3E4RlRZT0I3aXJhUTg4?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">NemesIIS and IIS2Bleed: Critical Microsoft IIS Flaws Put Web Servers at Risk - SECURITY.COM</a>
+          <div class="article-meta">SECURITY.COM &bull; Dec 10, 2026</div>
+          <div class="article-summary snippet"><p>NemesIIS and IIS2Bleed: Critical Microsoft IIS Flaws Put Web Servers at Risk&amp;nbsp;&amp;nbsp;SECURITY.COM</p><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWk5TamZ4a2hURTNZTk84cEZkUHY4dTNvaTRYMFJackhEbi12amtTQUlFTEZSVWpablJfQ1IwbmNDa2hzckZYM3dFUzRyWjFQeFREVkhjdGxQZm95Q19PbTBBODZhdjR1X1o5SVpES1hNWXdDZUJxYTR2RXNGd3E4RlRZT0I3aXJhUTg4?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a44d66845c8')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a67a01f7bad">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBYcmozeFl6eUo4Zjd3M0ZNUmU3OHl0SHBBaTRyNEVIZHZfbjR3MHpVcGh1cFVyYTdmLUJWUDZ0MFBqUUphTmdfdThlU0tfTHZSUzBvNHoweFNVaTREUGVoNXJzLUdwR19kaEFZUFA1WENnYl8teXc?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">OpenAI Deploys Codex to Trace NemesIIS Flaw Across Exchange and SharePoint - BigGo Finance</a>
+          <div class="article-meta">BigGo Finance &bull; Dec 08, 2026</div>
+          <div class="article-summary snippet"><p>OpenAI Deploys Codex to Trace NemesIIS Flaw Across Exchange and SharePoint&amp;nbsp;&amp;nbsp;BigGo Finance</p><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBYcmozeFl6eUo4Zjd3M0ZNUmU3OHl0SHBBaTRyNEVIZHZfbjR3MHpVcGh1cFVyYTdmLUJWUDZ0MFBqUUphTmdfdThlU0tfTHZSUzBvNHoweFNVaTREUGVoNXJzLUdwR19kaEFZUFA1WENnYl8teXc?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a67a01f7bad')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="intune" class="topic-section">
+      <h2 class="topic-title" style="--c:#0F6CBD">Intune <span class="count">(3)</span></h2>
+      <div class="article-card" data-id="a1e94b4e327">
+        <div class="article-body">
+          <a href="https://techcommunity.microsoft.com/t5/intune-customer-success/introducing-the-new-ddm-available-app-experience-in-microsoft/ba-p/4580816" target="_blank" rel="noopener noreferrer" class="article-title">Introducing the new DDM available app experience in Microsoft Intune</a>
+          <div class="article-meta">techcommunity.microsoft.com &bull; Dec 10, 2026</div>
+          <div class="article-summary"><p>Available app support, revamped Company Portal, powerful new app controls, and faster reporting for Apple app management.
+By: Benjamin Flamm | Product Manager 2 - Microsoft Intune
+App management is one of the most critical workloads when it comes to productivity for both IT admins and users. Here on the Intune team, our goal is to leverage all of the new capabilities of declarative device management (DDM) for a seamless experience across the entire app lifecycle: from VPP token sync, and powerful app controls, to an intuitive installation process in the Company Portal app. We’re excited to announce that you can now assign DDM apps as available on iOS/iPadOS devices enrolled into Intune, for both volume purchase program (VPP) and line-of-business (LoB) apps. As part of this change, we integrated Apple’s Managed App Distribution framework into the Intune Company Portal to provide a revamped app catalog experience.
+MDM and DDM: From imperative and reactive to declarative and proactive
+With traditional mobile device management (MDM), the management service sends app-management commands and queries the device status. With DDM, Intune sends a declaration that configures the desired app state. The device autonomously works toward that state and proactively reports changes, rather than waiting for the next management check-in.
+Apple is also upgrading the management stack as it shifts more workloads to the declarative model, not only addressing points of friction that exist in the MDM model but also delighting with new capabilities along the way. DDM apps are full of these new capabilities, and available apps are only the latest addition to a broader DDM app-management experience in Intune. In 2026, we’ve introduced a ton of new controls for both VPP and LoB apps alongside faster app status reporting via DDM status items, and we have so much planned for the upcoming year. As Apple has reiterated over the past few years, the declarative model is device management and not just another feature that needs to be supported. Intune is fully invested into DDM, and our approach is to build it into existing, familiar Intune workflows, so you don’t have to rely on custom configurations or helper apps to bridge gaps.
+Managing apps through DDM
+Configure management type
+You can enable apps for DDM by configuring the management type setting when creating LoB apps and uploading VPP tokens:
+Configure app settings
+While there are some familiar settings, DDM has brought powerful settings that aren’t available in the MDM app commands. Our favorite is the automatic app updates control, which removes the need for devices to check in with Intune to get app updates. To see the available settings, open Apps &gt; All apps &gt; select the app &gt; Properties &gt; Assignments &gt; Edit, then select a group's app settings:
+The settings that are new in Intune for DDM apps include:
+A new and improved experience in Company Portal
+One of the most exciting improvements that comes with DDM is the new in-app experience for Company Portal. This update brings the real-time, intuitive user experience that resembles the Apple App Store experience that users love. When you select Install, you can easily track installation progress while having more control every step of the way:
+The same reports, with faster app status
+DDM-managed devices proactively detect changes to app status and send these reports to Intune, providing near-real-time status and reducing the wait associated with normal management check-ins. That means quicker confirmation of deployment progress and earlier visibility into issues. DDM app reporting sits alongside existing MDM app reporting, so you don’t need to jump between dashboards.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a1e94b4e327')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a35ead12ca9">
+        <div class="article-body">
+          <a href="https://techcommunity.microsoft.com/t5/intune-customer-success/introducing-desktop-onboarding-for-windows-autopilot-device/ba-p/4580811" target="_blank" rel="noopener noreferrer" class="article-title">Introducing desktop onboarding for Windows Autopilot device preparation</a>
+          <div class="article-meta">techcommunity.microsoft.com &bull; Dec 10, 2026</div>
+          <div class="article-summary"><p>A clearer path from first sign-in to productive work, with onboarding progress right on the desktop.
+Reaching the Windows desktop should feel like progress, not a guessing game. When required apps are still installing, users need to know what is happening, what is ready, and whether anything needs their attention. IT needs a way to provide that visibility without keeping users in setup longer than necessary.
+We're introducing Desktop onboarding for Windows, a new experience for devices enrolled through Windows Autopilot device preparation. Built into the Windows Company Portal app, it gives users visibility into required app installation and device compliance after their first sign-in, while allowing them to begin working with the resources already available to them.
+Move beyond setup without losing sight of onboarding
+Windows Autopilot device preparation lets IT choose the applications and scripts that need to be delivered during the Windows out-of-box experience (OOBE). Additional assigned applications can continue installing after device preparation completes.
+That creates an important opportunity: keep the blocking app set focused on what your organization needs before desktop access and let other apps arrive afterward. But without a clear post-login experience, users can be left wondering why an app is missing or whether their device is still being configured.
+Desktop onboarding helps close that visibility gap. After device preparation completes and the user signs into the desktop, Company Portal launches automatically and displays an onboarding status page. Instead of leaving users to infer what is happening in the background, it brings the remaining work into view.
+The goal is simple: help users move forward confidently while IT retains control of deployment requirements.
+A familiar, branded experience at first sign-in
+The onboarding page brings together the information users need during those first moments on a new device:
+- Required app installation status. Users can see the status of the required apps captured when the experience first synchronizes, including installations still in progress and those that need attention.
+- Device compliance status. Users can see their device's compliance state and access the information available through Company Portal to understand issues.
+- Clear indication when onboarding is complete. Users see a &quot;You're all set!&quot; message when required configurations have been delivered, signaling onboarding has completed.
+- Your organization's branding. Company Portal branding, including the company logo and colors, helps make the experience recognizable.
+The experience is non-blocking: users can minimize Company Portal and start working while apps install. For example, a new employee can start using installed apps while monitoring the status of the rest.
+Keep critical requirements in focus
+Desktop onboarding complements device preparation; it doesn’t replace your deployment or security controls. Administrators still decide which apps belong in the blocking device preparation set and which can install after the user reaches the desktop.
+Use that decision deliberately. Keep the apps your organization requires before desktop access in device preparation, and review which remaining apps can finish afterward. The onboarding page provides visibility into that remaining work; it doesn’t change the behavior or policy and app delivery logic for Intune.
+Reaching the desktop doesn’t mean the device is compliant or that every required app has installed successfully. Compliance continues to be evaluated against your organization's policies.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a35ead12ca9')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ad317afb8ed">
+        <div class="article-body">
+          <a href="https://techcommunity.microsoft.com/t5/intune-customer-success/remote-help-on-windows-unattended-support-with-remote-sign-in-is/ba-p/4549772" target="_blank" rel="noopener noreferrer" class="article-title">Remote Help on Windows: Unattended Support with Remote Sign-In Is Here</a>
+          <div class="article-meta">techcommunity.microsoft.com &bull; Dec 10, 2026</div>
+          <div class="article-summary"><p>By: Rodolfo Bermudez | Sr. Product Manager &amp; Kara Wang | Product Manager 2 - Microsoft Intune
+Helpdesk teams have long asked for a way to remotely troubleshoot Windows devices without needing the user to be present. Whether it’s after-hours maintenance on a shared device in a call center, or a device sitting idle at a remote office, waiting for a user to be available shouldn’t be the blocker to getting work done.
+With Intune’s August release, we’re excited to announce Remote Help Windows Unattended Support with Remote Sign-In a new capability that lets helpdesk staff remotely access physical Windows devices by signing in with credentials they have access to, without requiring the user to grant access or even be logged in.
+Why this matters
+Previously, every Remote Help session on Windows required the user to be present at the device to accept the connection. Now Remote Help Windows Unattended Support enables:
+- After-hours support - Devices that need maintenance outside business hours can be serviced without scheduling time with users.
+- Improved Helpdesk efficiency - Tier 2 support staff don't spend extra time coordinating schedules that often take only minutes to fix.
+- Remote locations get the help they need - Branch offices without on-site IT have path to immediate remediation.
+With unattended capabilities your helpdesk connects directly to the Windows login screen, authenticates with their own credentials, and works in a separate Windows session, all while the user’s session remains safely locked and preserved.
+What the feature enables
+Prerequisites
+Licensing
+- Remote Help is included with Microsoft Intune Suite, Remote Help standalone add-on, or Microsoft 365 E3/E5.
+- Remote Help must be enabled in the tenant. You can find step-by-step instructions in the following article: Deploy Remote Help with Microsoft Intune.
+Device requirements
+Role-based access control (RBAC) permission
+This feature uses a dedicated permission: Remote Help app &gt; Windows unattended control remote sign-in. It must be explicitly assigned to helpdesk roles targeting specific device groups. To maintain a higher security boundary, this permission isn’t included in any Intune built-in role, including existing roles such as Help Desk Operator or School Administrator, and must be granted through a custom role assignment.
+Tip: Limit Access to Unattended Support
+Consider creating a dedicated custom role for unattended support rather than including it in your standard Remote Help roles. Because unattended access enables support sessions without an end user present, it's a best practice to restrict this capability to Tier 2 and Tier 3 support staff or senior administrators, and scope access only to the devices they are responsible for managing.
+How to set it up
+Step 1: Configure RBAC
+- In the Intune admin center, go to Tenant administration &gt; Roles
+- Create or edit a custom role
+- Under Permissions &gt; Remote Help app, enable Windows unattended control remote sign-in
+- Assign to your helpdesk groups, scoping to the device groups that should receive unattended support
+Step 2: Deploy Azure Virtual Desktop agents
+Required agents
+Package both the AVD Agent MSI and AVD Agent Bootloader MSI as Win32 apps in Intune. Deploy to the same target device groups that are intended to receive unattended support from Step 1. No ongoing maintenance is required - the components auto-update.
+Step 3: Enable Remote Desktop
+For Unattended, Remote Desktop must be enabled on the target device.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ad317afb8ed')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="entraid" class="topic-section">
+      <h2 class="topic-title" style="--c:#6B69D6">Entra ID <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="afecfa6f78b">
+        <div class="article-body">
+          <a href="https://petri.com/microsoft-entra-governance-ai-agents/" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Expands Entra Security and Governance for AI Agents</a>
+          <div class="article-meta">petri.com &bull; Dec 07, 2026</div>
+          <div class="article-summary"><p>As AI agents gain access to enterprise data and systems, organizations face growing challenges around identity governance, permissions, and risk management. Without stronger controls, unmanaged agent identities could create new security and compliance gaps across cloud and AI environments.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('afecfa6f78b')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a4e79a0c39d">
+        <div class="article-body">
+          <a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html" target="_blank" rel="noopener noreferrer" class="article-title">Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign</a>
+          <div class="article-meta">thehackernews.com &bull; Dec 09, 2026</div>
+          <div class="article-summary"><p>Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus.
+The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye. The threat actor was first identified in October 2026.
+&quot;Caspian Raven uses reverse SSH tunnels to gain interactive remote access to targeted machines and later deploys Cloudflare Tunnel (cloudflared) on Windows to maintain that access,&quot; Check Point said in a report published today. &quot;The actor also scans internal networks for SMB [Server Message Block] services.&quot;
+It's believed that the end goal of the sustained cyber espionage effort is to collect email from Microsoft Exchange mailboxes, while likely relying on compromised email accounts to send additional phishing emails carrying malware-laced documents.
+Check Point said the phishing document used by Caspian Raven shares persistence and response-checking techniques with a threat cluster referred to as TAG-110 and UAC-0063, which is known to overlap with the Russian nation-state hacking group APT28.
+In tandem, the adversary has been observed targeting internet-facing Fortinet FortiGate firewalls and SSL-VPN gateways with the goal of obtaining initial access to victim networks. Infrastructure associated with the attackers has also been found scanning IP cameras in Ukraine.
+Attack chains mounted by Caspian Raven primarily revolve around password spraying, spear-phishing, and legitimate tunneling tools, with the threat actor striking internet-facing edge devices and Outlook Web Access (OWA) servers with a list of common passwords against multiple accounts at the same time.
+In one attack sequence highlighted by Check Point, a spear-phishing email bearing a Word document with an embedded VBA macro is used to persuade recipients into enabling the content. Once enabled, it saves a copy of the document as a template in Word's startup folder.
+This, in turn, allows the macro to run again when Word loads the template every time it starts without the need for reopening the attachment. The macro then builds a list of 96 hostnames (e.g., regiontoday[.]com) and then tries each of them in sequence by sending an HTTP request containing system metadata.
+&quot;The macro checks each server response for the marker @--@,&quot; Check Point said. &quot;If the response begins with that marker, the macro treats the remaining content as instructions for the next stage. It expects VBA code and the names of the objects to use when running it. This lets the operator choose what code to deliver after receiving the host information.&quot;
+This approach is similar to the Word templates used by TAG-110 2025 in a 2025 phishing campaign targeting Tajikistan, with the key difference being that the macro searches for the &quot;%%%%&quot; marker at the start of the command-and-control (C2) response instead of &quot;@--@.&quot;
+Legitimate utilities like Plink and Cloudflared are employed to establish stealthy communication channels, execute commands remotely, and move laterally within compromised networks.</p></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a4e79a0c39d')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a145af66f7d">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNRG9NRGgtT3RoNnVRaGFXM192LUh1Y3E5NjdObXc3OHhJM3kzOFdLMEgxT2NWeUl4UVRXMEdIbTZOQ3BlT2JOdkNsaWFTTWpPd1VCNFdCZGwwQ2hRZktkRHNxak1wV1Y1dmlLb0NqV3ZnemJNOHp5eXBINk5lLTByWVVLNlFzMFB0aW0xXzE1MVItUnhlVFZVMUZRNUVLTU1jWHYtZg?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Entra gets new &quot;resource policy&quot; feature that IT admins will love - Neowin</a>
+          <div class="article-meta">Neowin &bull; Dec 10, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft Entra gets new &quot;resource policy&quot; feature that IT admins will love&amp;nbsp;&amp;nbsp;Neowin</p><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNRG9NRGgtT3RoNnVRaGFXM192LUh1Y3E5NjdObXc3OHhJM3kzOFdLMEgxT2NWeUl4UVRXMEdIbTZOQ3BlT2JOdkNsaWFTTWpPd1VCNFdCZGwwQ2hRZktkRHNxak1wV1Y1dmlLb0NqV3ZnemJNOHp5eXBINk5lLTByWVVLNlFzMFB0aW0xXzE1MVItUnhlVFZVMUZRNUVLTU1jWHYtZg?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a145af66f7d')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ab6c5cc6352">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPNnZsdmVHOURPVnlMRmVPRVl0dUpieURPZFQzYklUWXNSX1QzSzRmNU9ycDZWUWNwZDUtdGd3a2VuZjNBT2lCNDlVVlozdXN0ZFphb3o2RV9xeW5CUkRWOFhsVkZOUV9GYzVRcVhDSmFfOGVDcWlNaDk2MjRYUHBKcVRQQkFsSXpjY1pfay01UWRmbGdsN1k5UktjWkZhT21BZVBfdDkzNHZFV1prVjdCUTln?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft to retire SMS, voice authentication in Entra ID from February 2027 - Nairametrics</a>
+          <div class="article-meta">Nairametrics &bull; Dec 12, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft to retire SMS, voice authentication in Entra ID from February 2027&amp;nbsp;&amp;nbsp;Nairametrics</p><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPNnZsdmVHOURPVnlMRmVPRVl0dUpieURPZFQzYklUWXNSX1QzSzRmNU9ycDZWUWNwZDUtdGd3a2VuZjNBT2lCNDlVVlozdXN0ZFphb3o2RV9xeW5CUkRWOFhsVkZOUV9GYzVRcVhDSmFfOGVDcWlNaDk2MjRYUHBKcVRQQkFsSXpjY1pfay01UWRmbGdsN1k5UktjWkZhT21BZVBfdDkzNHZFV1prVjdCUTln?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab6c5cc6352')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="aaf37612f85">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOaXZkZk1jNnpTMWU3bGlUVmFjSFlJd3hQekVFQTQyZ1c4ZFRLWWhWdUZjeXR1M3NiSGxWMnRMU3ZPcTBtRE9najNZLXFnSXFKQXBuc2J2YjJYUU1seTRTLWMwTW0yV04xdnpDU2xKX3ptcm5vaEM0dkJwSlZLa3RuQQ?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft Entra gives admins a way to block unwanted identity changes - Help Net Security</a>
+          <div class="article-meta">Help Net Security &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft Entra gives admins a way to block unwanted identity changes&amp;nbsp;&amp;nbsp;Help Net Security</p><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOaXZkZk1jNnpTMWU3bGlUVmFjSFlJd3hQekVFQTQyZ1c4ZFRLWWhWdUZjeXR1M3NiSGxWMnRMU3ZPcTBtRE9najNZLXFnSXFKQXBuc2J2YjJYUU1seTRTLWMwTW0yV04xdnpDU2xKX3ptcm5vaEM0dkJwSlZLa3RuQQ?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aaf37612f85')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ab098aa4397">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5Sy0xMXhTLXV0Sk93bDBqMnlGWTdUd1EwQnFTSlQtdWdObThvVFNheGNqYk1UTGVDZHdsMUxYNDdoQUR5S2Z6NExld1h4VjhCTWMzLUJpaUpMTk5fa1NfNHRB?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Duo vs Microsoft Authenticator 2026: a complete comparison - Cisco Duo</a>
+          <div class="article-meta">Cisco Duo &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>Duo vs Microsoft Authenticator 2026: a complete comparison&amp;nbsp;&amp;nbsp;Cisco Duo</p><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5Sy0xMXhTLXV0Sk93bDBqMnlGWTdUd1EwQnFTSlQtdWdObThvVFNheGNqYk1UTGVDZHdsMUxYNDdoQUR5S2Z6NExld1h4VjhCTWMzLUJpaUpMTk5fa1NfNHRB?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ab098aa4397')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="aa3768d6e15">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMiQkFVX3lxTE80VWJfdGVjZnl5d29Ld0ZuZ0l2d3ppMDFYT2hPRlh3M29FOGMyaEpISS1DODg3MV9qNVJodHBXU2lWUQ?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">MICROSOFT ENTRA DEVICE REGISTRATION – COMPLETE PRACTICAL SESSION - YouTube</a>
+          <div class="article-meta">YouTube &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>MICROSOFT ENTRA DEVICE REGISTRATION – COMPLETE PRACTICAL SESSION&amp;nbsp;&amp;nbsp;YouTube</p><a href="https://news.google.com/rss/articles/CBMiQkFVX3lxTE80VWJfdGVjZnl5d29Ld0ZuZ0l2d3ppMDFYT2hPRlh3M29FOGMyaEpISS1DODg3MV9qNVJodHBXU2lWUQ?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aa3768d6e15')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a0082256437">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNeVFabFZtTU1DVV9UMTVvT3RPSVRPVmVTaXlXRzBkb1N6QkFzcVIwUnVMZXkwUXhJbDEtZHJPaTQ5SUQ1YmlPMjJVRWo1MlRPNjdWX3JiTUtFODNvYkdLSFpjVVZhQ2hWQWlOTU84SWRaLTl4SG9kUUdyZjhOU0VZNXQ4YWlCRkktdWVaSWlNYkRIZTNUSVFYNDI3R3pld2xscU9vTVNhZWl2c0R2RGNPOWR4WDFOZw?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Veeam Data Cloud Expands to Malaysia with Local Microsoft 365 and Entra ID Backup on Microsoft Azure - Newswav</a>
+          <div class="article-meta">Newswav &bull; Dec 07, 2026</div>
+          <div class="article-summary snippet"><p>Veeam Data Cloud Expands to Malaysia with Local Microsoft 365 and Entra ID Backup on Microsoft Azure&amp;nbsp;&amp;nbsp;Newswav</p><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNeVFabFZtTU1DVV9UMTVvT3RPSVRPVmVTaXlXRzBkb1N6QkFzcVIwUnVMZXkwUXhJbDEtZHJPaTQ5SUQ1YmlPMjJVRWo1MlRPNjdWX3JiTUtFODNvYkdLSFpjVVZhQ2hWQWlOTU84SWRaLTl4SG9kUUdyZjhOU0VZNXQ4YWlCRkktdWVaSWlNYkRIZTNUSVFYNDI3R3pld2xscU9vTVNhZWl2c0R2RGNPOWR4WDFOZw?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a0082256437')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="m365" class="topic-section">
+      <h2 class="topic-title" style="--c:#D83B01">Microsoft 365 <span class="count">(8)</span></h2>
+      <div class="article-card" data-id="a5086a5cd65">
+        <div class="article-body">
+          <a href="https://www.neowin.net/news/microsoft-365-office-users-report-unlicensed-auto-sign-outs-potential-fix-found/?utm_source=rss" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft 365 Office users report &quot;unlicensed&quot; auto sign outs. Potential fix found. - Neowin</a>
+          <div class="article-meta">Neowin &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft 365 Office users report &quot;unlicensed&quot; auto sign outs. Potential fix found.&amp;nbsp;&amp;nbsp;Neowin</p><a href="https://www.neowin.net/news/microsoft-365-office-users-report-unlicensed-auto-sign-outs-potential-fix-found/?utm_source=rss" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a5086a5cd65')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="aa07c6a261e">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxPYnVoUVRveXlwNWY2YUhDekg0X1I5S2QwVkFCdEJhakhKRUoyLWFZMzMxREZFRl9kajBtdUFCUzg3T0pmdHBHaEludVZzRDBpOFFSY3lJSnBIQ2NOV3V6cmVqX0FhMlJpMVVCeENKNTZIdTN5RVhpdS1RTGtIdDdISmJFcXBidw?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft 365 outage hits desktop clients, company says - Seeking Alpha</a>
+          <div class="article-meta">Seeking Alpha &bull; Dec 12, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft 365 outage hits desktop clients, company says&amp;nbsp;&amp;nbsp;Seeking Alpha</p><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxPYnVoUVRveXlwNWY2YUhDekg0X1I5S2QwVkFCdEJhakhKRUoyLWFZMzMxREZFRl9kajBtdUFCUzg3T0pmdHBHaEludVZzRDBpOFFSY3lJSnBIQ2NOV3V6cmVqX0FhMlJpMVVCeENKNTZIdTN5RVhpdS1RTGtIdDdISmJFcXBidw?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('aa07c6a261e')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a33d4ba1dfb">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdHZiTURDbGJ3bGpXZUN2c1hDYmNFNFdRaVB5Slh3QTFzVzVuS3JCbnljV1lKbS1TWTgtNzlzX2M4QTgtNTdPLW5pMm5LcFFKTHlBZ1dKYjZfa0t1YWE0Tzh3ZVRMbG9QNWRxbHNsam9ESHBPNGpTQmZfQlF6QjdyY0FsRlRxSGF2eDlWV2JpMmxzNlRDLXNSQWFab0lhT1haY1BXempPTlNUQQ?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Ditch the Microsoft 365 renewal and own Office 2024 for $49.97 - PCWorld</a>
+          <div class="article-meta">PCWorld &bull; Dec 13, 2026</div>
+          <div class="article-summary snippet"><p>Ditch the Microsoft 365 renewal and own Office 2024 for $49.97&amp;nbsp;&amp;nbsp;PCWorld</p><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdHZiTURDbGJ3bGpXZUN2c1hDYmNFNFdRaVB5Slh3QTFzVzVuS3JCbnljV1lKbS1TWTgtNzlzX2M4QTgtNTdPLW5pMm5LcFFKTHlBZ1dKYjZfa0t1YWE0Tzh3ZVRMbG9QNWRxbHNsam9ESHBPNGpTQmZfQlF6QjdyY0FsRlRxSGF2eDlWV2JpMmxzNlRDLXNSQWFab0lhT1haY1BXempPTlNUQQ?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a33d4ba1dfb')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="abdf5575c8e">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQWmpMZnNYTGE4Z3BmeUVudVp5Z0pZMmdoTURRNEpORExsdldzYVhQWTBtdWF0ekgya1YxM28ybHI3ekpwS0o3UTJjMjU2RWFod0xyVFNPQlRhWXcxY01NLTMtSUJKUzAyTFNJNUVTX0Y4M1pqV0Q3NXBjdGxfUWVwZUZPcw?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Microsoft 365's weekend outage is resolved now - Mashable</a>
+          <div class="article-meta">Mashable &bull; Dec 12, 2026</div>
+          <div class="article-summary snippet"><p>Microsoft 365's weekend outage is resolved now&amp;nbsp;&amp;nbsp;Mashable</p><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQWmpMZnNYTGE4Z3BmeUVudVp5Z0pZMmdoTURRNEpORExsdldzYVhQWTBtdWF0ekgya1YxM28ybHI3ekpwS0o3UTJjMjU2RWFod0xyVFNPQlRhWXcxY01NLTMtSUJKUzAyTFNJNUVTX0Y4M1pqV0Q3NXBjdGxfUWVwZUZPcw?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('abdf5575c8e')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="ac2194b6c7b">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPMWtYUVdyVXBnaUNHZm5SSlZBZjBrRFF1TjFEb0xpRXp1WUZ2dmFLWXRXa0syd2NwaXBxRzI5WXkxSks4UURnUng5WkhCNjRMSlRvNF8teHpnM2ROdmhWUmh2WTZhV1RCN1V6Z05ZOHlRT0hIcklzYWkyVmNvNWNCaEE0WGlva1I5cU4wUFdiQmhwY2drSXc?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">How Blizzard made World of Warcraft’s newest zone feel like home - Microsoft</a>
+          <div class="article-meta">Microsoft &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>How Blizzard made World of Warcraft’s newest zone feel like home&amp;nbsp;&amp;nbsp;Microsoft</p><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPMWtYUVdyVXBnaUNHZm5SSlZBZjBrRFF1TjFEb0xpRXp1WUZ2dmFLWXRXa0syd2NwaXBxRzI5WXkxSks4UURnUng5WkhCNjRMSlRvNF8teHpnM2ROdmhWUmh2WTZhV1RCN1V6Z05ZOHlRT0hIcklzYWkyVmNvNWNCaEE0WGlva1I5cU4wUFdiQmhwY2drSXc?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('ac2194b6c7b')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a474c38fcd5">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOMTdyZG50Vm9ZUVpCcEdFQzA3UFpSV0VqRC1EaUFhWktyaEhQVjJkVVRaM2JFLXdmdjUwRUJGZ2hIaUFqSnp4d3UxcGcwdGVmNkVIUmtuRTd2M2xGUkk3TUY3aWJNS19JTjYwZVN4SmcxUE94QVQxWlpIWFg4S1NURzU3SS1IcDRvcWhqaktkWDZPSWM5LVBPNzlR?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Connect Microsoft 365 Copilot to Cortex Agents with MCP - Snowflake</a>
+          <div class="article-meta">Snowflake &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>Connect Microsoft 365 Copilot to Cortex Agents with MCP&amp;nbsp;&amp;nbsp;Snowflake</p><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOMTdyZG50Vm9ZUVpCcEdFQzA3UFpSV0VqRC1EaUFhWktyaEhQVjJkVVRaM2JFLXdmdjUwRUJGZ2hIaUFqSnp4d3UxcGcwdGVmNkVIUmtuRTd2M2xGUkk3TUY3aWJNS19JTjYwZVN4SmcxUE94QVQxWlpIWFg4S1NURzU3SS1IcDRvcWhqaktkWDZPSWM5LVBPNzlR?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a474c38fcd5')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a2eb51a3c10">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxNczZteF9xY0k0Xzd1bTQ4WmVNTEpaMXAyY2N1LVNfWDBUMk4wWklzS3VQdGFCNjFaN3I1RmF5V3E2TGFxWEE2UWRuZ2VEWGRQbVlnV0ZNZVdnLWMzN3dPM2tPTlR2eHFTVlptVFIzMTRLbnhhQUQ3RFE3cEdNOTBLYV9xelFKT0gzdnRSQWtnNlkzUU5tYThpM253?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Users report Microsoft 365 desktop sign-in issues - Breakingthenews.net</a>
+          <div class="article-meta">Breakingthenews.net &bull; Dec 12, 2026</div>
+          <div class="article-summary snippet"><p>Users report Microsoft 365 desktop sign-in issues&amp;nbsp;&amp;nbsp;Breakingthenews.net</p><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxNczZteF9xY0k0Xzd1bTQ4WmVNTEpaMXAyY2N1LVNfWDBUMk4wWklzS3VQdGFCNjFaN3I1RmF5V3E2TGFxWEE2UWRuZ2VEWGRQbVlnV0ZNZVdnLWMzN3dPM2tPTlR2eHFTVlptVFIzMTRLbnhhQUQ3RFE3cEdNOTBLYV9xelFKT0gzdnRSQWtnNlkzUU5tYThpM253?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a2eb51a3c10')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+      <div class="article-card" data-id="a835f2aaebe">
+        <div class="article-body">
+          <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNTEZBT0ZyUG5QM2NLTTBOZHB4SGI1VWZzckUydDNldXF6cWx1STBITXVVR2tuX1pNZDdGSHNkZm1wR0NETFVRUlFUUGhCWkI4OFg2ZVl5dEVHb191eXAybXN0REhCSVZRaWdfb1lyVVNtVlVGZzR5N0w5cGNlMDNWcGUtTTBhQ3R5UU15NlQ0dl9Wd0R0NWdrTTdJdzRIMEwweThqbA?oc=5" target="_blank" rel="noopener noreferrer" class="article-title">Stop Renting Microsoft 365 Apps and Pay $30 Once for an Office 2021 License - PCMag</a>
+          <div class="article-meta">PCMag &bull; Dec 11, 2026</div>
+          <div class="article-summary snippet"><p>Stop Renting Microsoft 365 Apps and Pay $30 Once for an Office 2021 License&amp;nbsp;&amp;nbsp;PCMag</p><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNTEZBT0ZyUG5QM2NLTTBOZHB4SGI1VWZzckUydDNldXF6cWx1STBITXVVR2tuX1pNZDdGSHNkZm1wR0NETFVRUlFUUGhCWkI4OFg2ZVl5dEVHb191eXAybXN0REhCSVZRaWdfb1lyVVNtVlVGZzR5N0w5cGNlMDNWcGUtTTBhQ3R5UU15NlQ0dl9Wd0R0NWdrTTdJdzRIMEwweThqbA?oc=5" target="_blank" rel="noopener noreferrer" class="read-more">Read full article &rarr;</a></div>
+        </div>
+        <button class="hide-btn" onclick="toggleArticle('a835f2aaebe')" title="Collapse for colleagues">
+          <span class="lbl-hide">&#128065; Hide</span>
+          <span class="lbl-show">&#128064; Show</span>
+        </button>
+      </div>
+    </section>
+    <section id="iru" class="topic-section">
+      <h2 class="topic-title" style="--c:#7C3AED">Iru MDM (formerly Kandji) </h2>
+      <p class="no-news">No articles found this week.</p>
+    </section>
+    <section id="cato" class="topic-section">
+      <h2 class="topic-title" style="--c:#FF6B35">Cato Networks </h2>
+      <p class="no-news">No articles found this week.</p>
+    </section>
+</main>
+
+<footer>
+  Generated every Sunday &mdash; Topics: Windows &bull; Azure &bull; SharePoint &bull; Intune &bull; Entra ID &bull; Microsoft 365 &bull; Iru MDM (formerly Kandji) &bull; Cato Networks
+</footer>
+
+<script>
+const KEY = 'it-news-hidden-v1';
+function getHidden() {
+  try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); }
+  catch { return new Set(); }
+}
+function saveHidden(s) { localStorage.setItem(KEY, JSON.stringify([...s])); }
+function toggleArticle(id) {
+  const h = getHidden();
+  h.has(id) ? h.delete(id) : h.add(id);
+  saveHidden(h); applyHidden(h);
+}
+function applyHidden(h) {
+  h = h || getHidden();
+  document.querySelectorAll('.article-card[data-id]').forEach(c => {
+    c.classList.toggle('is-hidden', h.has(c.dataset.id));
+  });
+}
+let revealing = false;
+function toggleReveal() {
+  revealing = !revealing;
+  document.body.classList.toggle('reveal-hidden', revealing);
+  document.getElementById('reveal-btn').textContent = revealing ? 'Hide hidden' : 'Show hidden';
+}
+fetch('weeks.json').then(r => r.json()).then(weeks => {
+  const sel = document.getElementById('week-sel');
+  weeks.forEach(w => {
+    const o = document.createElement('option');
+    o.value = w.file; o.textContent = w.label;
+    if (w.current) o.selected = true;
+    sel.appendChild(o);
+  });
+}).catch(() => {});
+applyHidden();
+</script>
+</body>
+</html>
